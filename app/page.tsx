@@ -51,7 +51,7 @@ export default function Home() {
         <Header />
         <div className="container-x relative min-h-[76vh] pb-16 pt-24 sm:min-h-[90vh] sm:pb-24 sm:pt-28">
           <div className="ml-auto flex min-h-[62vh] w-full max-w-xl flex-col justify-center text-right text-white drop-shadow-[0_4px_24px_rgba(4,24,58,.55)] sm:min-h-[66vh]">
-            <h1 className="text-5xl font-extrabold leading-[1.06] sm:text-6xl lg:text-7xl">
+            <h1 className="break-words text-3xl font-extrabold leading-[1.15] [hyphens:auto] sm:text-6xl sm:leading-[1.06] lg:text-7xl">
               <span className="ar">عبد الرحمن صفوت</span>
               <span className="en">ABDULRAHMAN SAFWAT</span>
             </h1>
@@ -76,7 +76,7 @@ export default function Home() {
       </section>
 
       <section id="how" className="container-x py-20">
-        <h2 className="mx-auto max-w-4xl text-center text-3xl font-bold leading-[1.4] sm:text-5xl sm:leading-[1.35]">
+        <h2 className="mx-auto max-w-4xl break-words text-center text-2xl font-bold leading-[1.4] sm:text-5xl sm:leading-[1.35]">
           <span className="ar">
             أبني أدوات <span className="text-[#1a6fe3]">يستخدمها الناس فعلًا</span> — بتركيز على
             <span className="text-[#e0a92b]"> البساطة</span>، والسرعة، والتفاصيل اللي تُحسّ من غير ما تُرى.
