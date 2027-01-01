@@ -1,0 +1,11 @@
+name: B
+on: workflow_dispatch
+permissions:
+  contents: write
+  workflows: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tar -xzf site.tar.gz && mkdir -p public/downloads && mv -f rassala.apk public/downloads/rassala.apk && rm -f site.tar.gz base.ts && git config user.name b && git config user.email b@users.noreply.github.com && git add -A && git commit -m 'site: unpack' && git push
