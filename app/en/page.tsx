@@ -1,0 +1,169 @@
+import Hero3D from '@/components/three/Hero3D'
+import OceanOverlay from '@/components/three/OceanOverlay'
+import CardModel from '@/components/three/CardModel'
+import LangFix from './LangFix'
+
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+const WHATSAPP = 'https://wa.me/201007730570'
+
+const rassalaShots = [
+  { src: '/media/rassala-1.jpg', alt: 'Rassala — more than a downloader' },
+  { src: '/media/rassala-2.jpg', alt: 'Rassala — every format' },
+  { src: '/media/rassala-3.jpg', alt: 'Rassala — app features' },
+  { src: '/media/rassala-4.jpg', alt: 'Rassala — fast downloads' },
+]
+
+const channels = [
+  { name: 'التقني عبد الرحمن صفوت', initial: 'ع' },
+  { name: 'إلكترو تقني', initial: 'إ' },
+  { name: 'ترسينو', initial: 'ت' },
+  { name: 'خزنة الألغاز', initial: 'خ' },
+  { name: 'محراب السكينة', initial: 'م' },
+]
+
+const cards = [
+  {
+    n: '01',
+    title: 'Rassala',
+    text: 'An Arabic download manager: batch downloads, a tidy library, and instant playback for every format.',
+    icon: 'phone',
+    href: '#rassala',
+  },
+  {
+    n: '02',
+    title: 'Mutaalim',
+    text: 'A study app for Arab students: summaries, practice tests, and file libraries.',
+    icon: 'book',
+    href: '#content',
+  },
+  {
+    n: '03',
+    title: 'Channels',
+    text: 'Tech content in Arabic on YouTube and TikTok: simple explainers and hands-on reviews.',
+    icon: 'play',
+    href: '#content',
+  },
+]
+
+export default function HomeEn() {
+  return (
+    <main>
+      <LangFix />
+
+      <section id="hero-track" className="hero-track">
+        <div className="hero-sticky">
+          <div className="hero-canvas">
+            <Hero3D />
+          </div>
+          <OceanOverlay en />
+        </div>
+      </section>
+
+      <section id="works" className="underwater">
+        <div className="bubbles" aria-hidden="true">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <span key={i} className={`bubble b${i % 7}`} />
+          ))}
+        </div>
+
+        <div className="underwater-head">
+          <span className="kicker">My work</span>
+          <h2>Three things I build</h2>
+        </div>
+
+        <div className="card-row">
+          {cards.map((c) => (
+            <article key={c.n} className="u-card">
+              <span className="u-num">{c.n}</span>
+              <div className="u-icon">
+                <CardModel kind={c.icon} />
+              </div>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <a className="u-btn" href={c.href}>
+                Learn more
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="u-pager">
+          <button type="button" className="pager-btn" aria-label="Previous">
+            Previous
+          </button>
+          <span className="pager-dots" aria-hidden="true">
+            <i className="on" />
+            <i />
+            <i />
+          </span>
+          <button type="button" className="pager-btn" aria-label="Next">
+            Next
+          </button>
+        </div>
+      </section>
+
+      <section id="about" className="statement">
+        <p>
+          I build Arabic apps people use every day, and explain <em>technology</em> simply on
+          YouTube and TikTok. Everything I make is Arabic, from the first screen to the last{' '}
+          <em>error message</em>.
+        </p>
+        <a className="more-btn" href="#rassala">
+          More
+        </a>
+      </section>
+
+      <section id="rassala" className="panel">
+        <div className="panel-head">
+          <span className="kicker">Rassala</span>
+          <h2>The Arabic download manager</h2>
+          <p>Download files and media, manage a library, play instantly, and stay in one app.</p>
+          <div className="panel-actions">
+            <a className="btn-coral" href={BP + '/downloads/rassala.apk'} download>
+              Download the app (APK)
+            </a>
+            <span className="panel-meta">Android · 24 MB</span>
+          </div>
+        </div>
+        <div className="shots">
+          {rassalaShots.map((s) => (
+            <figure key={s.src} className="shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={BP + s.src} alt={s.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="content" className="panel light">
+        <div className="panel-head">
+          <span className="kicker">Content</span>
+          <h2>Channels</h2>
+          <p>My channels on YouTube and TikTok — tech content in Arabic.</p>
+        </div>
+        <div className="channel-grid">
+          {channels.map((c) => (
+            <article key={c.name} className="channel-card">
+              <span className="channel-badge" aria-hidden="true">
+                {c.initial}
+              </span>
+              <h3>{c.name}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <h2>Got an idea or a project?</h2>
+        <p>WhatsApp is the fastest way to reach me.</p>
+        <a className="btn-coral" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          Message me on WhatsApp
+        </a>
+      </section>
+
+      <footer className="site-footer">
+        <p>Designed and built by Abdelrahman Safwat</p>
+      </footer>
+    </main>
+  )
+}
