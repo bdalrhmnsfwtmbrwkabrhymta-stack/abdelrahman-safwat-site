@@ -12,6 +12,7 @@ const alexandria = localFont({
 })
 
 export const metadata: Metadata = {
+  themeColor: '#ffffff',
   title: 'التقني عبد الرحمن صفوت',
   description:
     'مهندس برمجيات. أعمل على تطبيقات أندرويد للسوق العربي، وأنتج محتوى تقني على يوتيوب وتيك توك.',

@@ -1,149 +1,196 @@
-import HeroCanvas from '@/components/three/HeroCanvas'
-import HeroOverlay from '@/components/three/HeroOverlay'
+import Hero3D from '@/components/three/Hero3D'
+import OceanOverlay from '@/components/three/OceanOverlay'
+import CardModel from '@/components/three/CardModel'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const WHATSAPP = 'https://wa.me/201007730570'
 
 const rassalaShots = [
-  { src: '/media/rassala-1.jpg', alt: 'رسالة — شاشة التحميل' },
-  { src: '/media/rassala-2.jpg', alt: 'رسالة — شاشة المكتبة' },
-  { src: '/media/rassala-3.jpg', alt: 'رسالة — شاشة التشغيل' },
-  { src: '/media/rassala-4.jpg', alt: 'رسالة — شاشة الإعدادات' },
+  { src: '/media/rassala-1.jpg', alt: 'رسالة — أكثر من مجرد تحميل' },
+  { src: '/media/rassala-2.jpg', alt: 'رسالة — كل الصيغ' },
+  { src: '/media/rassala-3.jpg', alt: 'رسالة — مميزات التطبيق' },
+  { src: '/media/rassala-4.jpg', alt: 'رسالة — التحميل بسرعة' },
 ]
+
+const channels = [
+  { name: 'التقني عبد الرحمن صفوت', initial: 'ع' },
+  { name: 'إلكترو تقني', initial: 'إ' },
+  { name: 'ترسينو', initial: 'ت' },
+  { name: 'خزنة الألغاز', initial: 'خ' },
+  { name: 'محراب السكينة', initial: 'م' },
+]
+
+const cards = [
+  {
+    n: '01',
+    title: 'رسالة',
+    text: 'مدير تحميل عربي: تحميل متعدد، ومكتبة منظمة، وتشغيل مباشر لكل الصيغ.',
+    icon: 'phone',
+    href: '#rassala',
+  },
+  {
+    n: '02',
+    title: 'متعلم',
+    text: 'تطبيق دراسي للطالب العربي: ملخصات، امتحانات تجريبية، وقارئ ملفات.',
+    icon: 'book',
+    href: '#content',
+  },
+  {
+    n: '03',
+    title: 'القنوات',
+    text: 'محتوى تقني بالعربي على يوتيوب وتيك توك: شرح مبسط ومراجعات عملية.',
+    icon: 'play',
+    href: '#content',
+  },
+]
+
+function Icon({ name }: { name: string }) {
+  if (name === 'phone') {
+    return (
+      <svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true">
+        <rect x="13" y="6" width="22" height="36" rx="5" fill="none" stroke="#fff" strokeWidth="2.4" />
+        <rect x="17" y="12" width="14" height="20" rx="2" fill="rgba(255,255,255,0.18)" />
+        <circle cx="24" cy="37" r="2" fill="#f2564f" />
+      </svg>
+    )
+  }
+  if (name === 'book') {
+    return (
+      <svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true">
+        <path d="M8 12h13a3 3 0 0 1 3 3v22a3 3 0 0 0-3-3H8z" fill="none" stroke="#fff" strokeWidth="2.4" />
+        <path d="M40 12H27a3 3 0 0 0-3 3v22a3 3 0 0 1 3-3h13z" fill="none" stroke="#fff" strokeWidth="2.4" />
+        <path d="M12 18h8M12 23h8M28 18h8M28 23h8" stroke="#f2564f" strokeWidth="2" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 48 48" width="72" height="72" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" fill="none" stroke="#fff" strokeWidth="2.4" />
+      <path d="M20 16l12 8-12 8z" fill="#f2564f" />
+    </svg>
+  )
+}
 
 export default function Home() {
   return (
     <main>
-      <header className="site-header">
-        <a className="brand" href="#top">
-          <i className="brand-dot" aria-hidden="true" />
-          التقني عبد الرحمن صفوت
-        </a>
-        <nav className="site-nav">
-          <a href="#works">أعمالي</a>
-          <a href="#content">محتوى</a>
-          <a href="#about">عني</a>
-          <a href="#contact">تواصل</a>
-        </nav>
-      </header>
-
       <section id="hero-track" className="hero-track">
         <div className="hero-sticky">
           <div className="hero-canvas">
-            <HeroCanvas />
+            <Hero3D />
           </div>
-          <HeroOverlay />
+          <OceanOverlay />
         </div>
       </section>
 
-      {/* ---------------- أعمالي ---------------- */}
-      <section id="works" className="section">
-        <div className="section-head">
-          <span className="section-kicker">أعمالي</span>
-          <h2>تطبيقات بنيتها من الصفر</h2>
+      {/* ---------------- الكروت تحت الميه ---------------- */}
+      <section id="works" className="underwater">
+        <div className="bubbles" aria-hidden="true">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <span key={i} className={`bubble b${i % 7}`} />
+          ))}
         </div>
 
-        <article className="work-card">
-          <div className="work-copy">
-            <h3>رسالة</h3>
-            <p>
-              مدير تحميل عربي: تحميل ملفات ووسائط، إدارة مكتبة، تشغيل مباشر، وتنظيم كامل للملفات
-              من غير ما تسيب التطبيق.
-            </p>
-            <ul className="work-points">
-              <li>تحميل متعدد في نفس الوقت</li>
-              <li>مكتبة منظمة ببحث وتصنيف</li>
-              <li>واجهة عربية بالكامل</li>
-            </ul>
-            <div className="work-actions">
-              <a className="btn btn-primary" href={BP + '/downloads/rassala.apk'} download>
-                حمّل التطبيق (APK)
-              </a>
-              <span className="work-meta">أندرويد · ٢٤ ميجا</span>
-            </div>
-          </div>
-          <div className="work-shots">
-            {rassalaShots.map((shot) => (
-              <figure key={shot.src} className="shot">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={BP + shot.src} alt={shot.alt} loading="lazy" />
-              </figure>
-            ))}
-          </div>
-        </article>
-
-        <div className="work-grid">
-          <article className="work-card small">
-            <h3>متعلم</h3>
-            <p>
-              تطبيق دراسي للطالب العربي: ملخصات، امتحانات تجريبية، وقارئ ملفات — قيد التطوير.
-            </p>
-            <span className="badge">قريبًا</span>
-          </article>
-
-          <article className="work-card small">
-            <h3>القنوات</h3>
-            <p>
-              محتوى تقني بالعربي على يوتيوب وتيك توك: شرح مبسط لأدوات وبرامج، ومراجعات عملية.
-            </p>
-            <div className="chips">
-              <span className="chip">يوتيوب</span>
-              <span className="chip">تيك توك</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* ---------------- محتوى ---------------- */}
-      <section id="content" className="section">
-        <div className="section-head">
-          <span className="section-kicker">محتوى</span>
-          <h2>فيديوهات وشرح تقني</h2>
-          <p className="section-note">القسم ده هيتحدث بالفيديوهات الجديدة أول بأول.</p>
+        <div className="underwater-head">
+          <span className="kicker">أعمالي</span>
+          <h2>ثلاثة أشياء بصنعها</h2>
         </div>
 
-        <div className="content-grid">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="content-slot">
-              <div className="content-thumb">
-                <span className="play-dot" aria-hidden="true" />
+        <div className="card-row">
+          {cards.map((c) => (
+            <article key={c.n} className="u-card">
+              <span className="u-num">{c.n}</span>
+              <div className="u-icon">
+                <CardModel kind={c.icon} />
               </div>
-              <p className="content-title">فيديو جديد قريبًا</p>
-            </div>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              <a className="u-btn" href={c.href}>
+                اعرف أكتر
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="u-pager">
+          <button type="button" className="pager-btn" aria-label="السابق">
+            السابق
+          </button>
+          <span className="pager-dots" aria-hidden="true">
+            <i className="on" />
+            <i />
+            <i />
+          </span>
+          <button type="button" className="pager-btn" aria-label="التالي">
+            التالي
+          </button>
+        </div>
+      </section>
+
+      {/* ---------------- البيان ---------------- */}
+      <section id="about" className="statement">
+        <p>
+          أبني تطبيقات عربية يستخدمها الناس كل يوم، وأشرح <em>التقنية</em> ببساطة على يوتيوب
+          وتيك توك. شغلي كله عربي من أول واجهة لآخر <em>رسالة خطأ</em>.
+        </p>
+        <a className="more-btn" href="#rassala">
+          المزيد
+        </a>
+      </section>
+
+      {/* ---------------- رسالة ---------------- */}
+      <section id="rassala" className="panel">
+        <div className="panel-head">
+          <span className="kicker">رسالة</span>
+          <h2>مدير التحميل العربي</h2>
+          <p>تحميل ملفات ووسائط، إدارة مكتبة، تشغيل مباشر، وتنظيم كامل من غير ما تسيب التطبيق.</p>
+          <div className="panel-actions">
+            <a className="btn-coral" href={BP + '/downloads/rassala.apk'} download>
+              حمّل التطبيق (APK)
+            </a>
+            <span className="panel-meta">أندرويد · ٢٤ ميجا</span>
+          </div>
+        </div>
+        <div className="shots">
+          {rassalaShots.map((s) => (
+            <figure key={s.src} className="shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={BP + s.src} alt={s.alt} loading="lazy" />
+            </figure>
           ))}
         </div>
       </section>
 
-      {/* ---------------- عني ---------------- */}
-      <section id="about" className="section">
-        <div className="section-head">
-          <span className="section-kicker">عني</span>
-          <h2>عبد الرحمن صفوت</h2>
+      {/* ---------------- محتوى ---------------- */}
+      <section id="content" className="panel light">
+        <div className="panel-head">
+          <span className="kicker">محتوى</span>
+          <h2>فيديوهات وشرح تقني</h2>
+          <p>قنواتي على يوتيوب وتيك توك — محتوى تقني بالعربي.</p>
         </div>
-        <div className="about-body">
-          <p>
-            مهندس برمجيات مصري. أبني تطبيقات أندرويد للسوق العربي، وأشرح التقنية ببساطة على يوتيوب
-            وتيك توك. شغلي كله عربي من أول واجهة لآخر رسالة خطأ، لأن المستخدم العربي يستاهل تطبيق
-            يتكلم لغته.
-          </p>
-          <p className="about-sign">من تطوير عبد الرحمن صفوت</p>
+        <div className="channel-grid">
+          {channels.map((c) => (
+            <article key={c.name} className="channel-card">
+              <span className="channel-badge" aria-hidden="true">
+                {c.initial}
+              </span>
+              <h3>{c.name}</h3>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* ---------------- تواصل ---------------- */}
-      <section id="contact" className="section contact">
-        <div className="section-head">
-          <span className="section-kicker">تواصل</span>
-          <h2>عندك فكرة أو مشروع؟</h2>
-          <p className="section-note">أسرع طريقة للوصول ليّا هي واتساب.</p>
-        </div>
-        <a className="btn btn-primary" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+      <section id="contact" className="contact">
+        <h2>عندك فكرة أو مشروع؟</h2>
+        <p>أسرع طريقة للوصول ليّا هي واتساب.</p>
+        <a className="btn-coral" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
           كلّمني على واتساب
         </a>
       </section>
 
       <footer className="site-footer">
-        <p>من تطوير عبد الرحمن صفوت</p>
+        <p>تصميم وتطوير: عبد الرحمن صفوت</p>
       </footer>
     </main>
   )
