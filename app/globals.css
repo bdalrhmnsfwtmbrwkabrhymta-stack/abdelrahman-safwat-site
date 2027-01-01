@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue: #1a6fe3;
+  --blue-deep: #0b3f8f;
+  --gold: #f6c445;
+  --ink: #0a1020;
+  --paper: #f5f8ff;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "kern" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* تبديل اللغة: النص العربي بيظهر في ar والإنجليزي في en */
+html[data-lang="ar"] .en { display: none !important; }
+html[data-lang="en"] .ar { display: none !important; }
+
+.container-x { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: 999px; padding: .85rem 1.6rem; font-weight: 600;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+}
+.pill-primary { background: var(--gold); color: #201a00; box-shadow: 0 14px 34px -14px rgba(246,196,69,.9); }
+.pill-primary:hover { transform: translateY(-2px); }
+.pill-ghost { border: 1.5px solid rgba(255,255,255,.55); color: #fff; }
+.pill-ghost:hover { background: rgba(255,255,255,.14); }
+.pill-dark { border: 1.5px solid rgba(10,16,32,.18); color: var(--ink); }
+.pill-dark:hover { background: rgba(10,16,32,.05); }
+
+.card-soft {
+  background: #fff;
+  border: 1px solid rgba(10,16,32,.07);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px -40px rgba(10,16,32,.45);
+}
+
+.hero-sky {
+  background:
+    radial-gradient(120% 90% at 50% -10%, #8ec9ff 0%, #4a9bf0 32%, var(--blue) 58%, var(--blue-deep) 100%);
+}
+
+.scene-fade { mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+
+.float-slow { animation: float 9s ease-in-out infinite; }
+.float-slower { animation: float 13s ease-in-out infinite; }
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-slow, .float-slower { animation: none; }
+}

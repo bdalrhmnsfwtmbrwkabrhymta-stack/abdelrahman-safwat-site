@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bdalrhmnsfwtmbrwkabrhymta-stack.github.io/abdelrahman-safwat-site/sitemap.xml
