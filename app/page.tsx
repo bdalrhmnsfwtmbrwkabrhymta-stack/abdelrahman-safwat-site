@@ -55,6 +55,12 @@ export default function Home() {
               <li>مكتبة منظمة ببحث وتصنيف</li>
               <li>واجهة عربية بالكامل</li>
             </ul>
+            <div className="work-actions">
+              <a className="btn btn-primary" href={BP + '/downloads/rassala.apk'} download>
+                حمّل التطبيق (APK)
+              </a>
+              <span className="work-meta">أندرويد · ٢٤ ميجا</span>
+            </div>
           </div>
           <div className="work-shots">
             {rassalaShots.map((shot) => (
