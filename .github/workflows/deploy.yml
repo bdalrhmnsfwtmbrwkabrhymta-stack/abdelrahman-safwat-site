@@ -55,7 +55,6 @@ jobs:
           rm -f components/Carousel.tsx components/FontFaces.tsx components/Footer.tsx components/Gallery.tsx components/Header.tsx components/HeroScene.tsx components/Lang.tsx components/Section.tsx
           rm -f public/media/hero.jpg public/media/obj-download.webp public/media/obj-formats.webp public/media/obj-phone.webp
           rm -f public/media/rassala-1-platforms.jpg public/media/rassala-2-features.jpg public/media/rassala-3-formats.jpg public/media/rassala-4-more.jpg
-          rm -rf public/downloads
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "chore: drop old config, routes and assets"
