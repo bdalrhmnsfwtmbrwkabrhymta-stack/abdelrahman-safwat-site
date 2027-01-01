@@ -34,6 +34,16 @@ jobs:
             git push
           fi
 
+      - name: Apply content patch
+        run: |
+          if [ -f patch.tar.gz ]; then
+            tar -xzf patch.tar.gz
+            rm -f patch.tar.gz
+            git add -A
+            git commit -m "content: bilingual pages, mutaalim cleanup"
+            git push
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
