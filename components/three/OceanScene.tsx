@@ -2,9 +2,68 @@
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Cloud, Clouds } from '@react-three/drei'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Water } from 'three/examples/jsm/objects/Water.js'
+
+/* ——— سحب المركب بالإيد/الماوس ——— */
+const DRAG = { x: 0, y: 0, vx: 0, vy: 0, speed: 0, active: false }
+
+function DragController() {
+  const { gl } = useThree()
+  useEffect(() => {
+    const el = gl.domElement
+    el.style.touchAction = 'pan-y'
+    let id: number | null = null
+    let lx = 0
+    let ly = 0
+    let lt = 0
+
+    const onDown = (e: PointerEvent) => {
+      id = e.pointerId
+      DRAG.active = true
+      lx = e.clientX
+      ly = e.clientY
+      lt = performance.now()
+      try { el.setPointerCapture(e.pointerId) } catch { /* ignore */ }
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!DRAG.active || e.pointerId !== id) return
+      const now = performance.now()
+      const dx = e.clientX - lx
+      const dy = e.clientY - ly
+      const dt = Math.max(8, now - lt)
+      lx = e.clientX
+      ly = e.clientY
+      lt = now
+      const k = 0.0105
+      DRAG.x += dx * k
+      DRAG.y -= dy * k * 0.55
+      DRAG.vx = dx / dt
+      DRAG.vy = dy / dt
+      DRAG.speed = Math.min(1, Math.abs(dx) / 26 + Math.abs(dy) / 40)
+      if (e.cancelable) e.preventDefault()
+    }
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== id) return
+      DRAG.active = false
+      id = null
+      try { el.releasePointerCapture(e.pointerId) } catch { /* ignore */ }
+    }
+
+    el.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove, { passive: false })
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    return () => {
+      el.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [gl])
+  return null
+}
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
@@ -193,12 +252,26 @@ function Sailboat({ x = -4.5 }: { x?: number }) {
   const jibSail = useMemo(() => makeSail(1.5, 2.7, 0.16), [])
 
   const group = useRef<THREE.Group>(null)
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!group.current) return
     const t = state.clock.elapsedTime
-    group.current.position.y = -0.55 + Math.sin(t * 0.9) * 0.05
-    group.current.rotation.z = Math.sin(t * 0.7) * 0.03
-    group.current.rotation.x = Math.sin(t * 0.55 + 1) * 0.018
+    // السحب: المركب بتتحرك مع الإيد، وبترجع لمكانها بنعومة لما الزائر يسيبها
+    if (!DRAG.active) {
+      const back = Math.pow(0.0016, Math.min(0.05, delta))
+      DRAG.x *= back
+      DRAG.y *= back
+      DRAG.vx *= back
+      DRAG.vy *= back
+      DRAG.speed *= back
+    }
+    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
+    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
+    const tilt = Math.max(-0.26, Math.min(0.26, -DRAG.vx * 0.35))
+    const pitch = Math.max(-0.18, Math.min(0.18, DRAG.vy * 0.22))
+    group.current.position.x = x + dx
+    group.current.position.y = -0.55 + Math.sin(t * 0.9) * 0.05 + dy * 0.32
+    group.current.rotation.z = Math.sin(t * 0.7) * 0.03 + tilt
+    group.current.rotation.x = Math.sin(t * 0.55 + 1) * 0.018 + pitch
   })
 
   return (
@@ -468,6 +541,59 @@ function CameraRig({ narrow }: { narrow: boolean }) {
 
 /* ------------------------------------------------------------------ */
 
+function BoatFoam({ x }: { x: number }) {
+  const g = useRef<THREE.Group>(null)
+  useFrame((state) => {
+    if (!g.current) return
+    const t = state.clock.elapsedTime
+    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
+    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
+    g.current.position.x = x + dx * 0.94
+    g.current.position.y = -0.88 + dy * 0.18 + Math.sin(t * 1.1) * 0.012
+    const s = 1 + Math.min(1, DRAG.speed) * 0.3
+    g.current.scale.set(s, 1, s)
+  })
+  return (
+    <group ref={g} position={[x, -0.88, -1.1]}>
+      <Foam position={[0.05, 0, 0]} size={2.3} stretch={1.3} opacity={0.85} />
+    </group>
+  )
+}
+
+const SPARKS = [
+  { r: 2.35, a: 0.35, y: 0.35, s: 0.05 },
+  { r: 2.75, a: 1.35, y: 0.95, s: 0.042 },
+  { r: 2.15, a: 2.25, y: 0.62, s: 0.058 },
+  { r: 2.95, a: 3.15, y: 1.2, s: 0.04 },
+  { r: 2.5, a: 4.1, y: 0.48, s: 0.05 },
+  { r: 3.15, a: 5.05, y: 0.85, s: 0.038 },
+  { r: 2.65, a: 5.9, y: 1.35, s: 0.046 },
+]
+
+function BoatSparks({ x }: { x: number }) {
+  const g = useRef<THREE.Group>(null)
+  useFrame((state) => {
+    if (!g.current) return
+    const t = state.clock.elapsedTime
+    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
+    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
+    g.current.position.x = x + dx
+    g.current.position.y = dy * 0.4
+    g.current.rotation.y = t * 0.22
+    g.current.scale.setScalar(1 + Math.min(1, DRAG.speed) * 0.22)
+  })
+  return (
+    <group ref={g}>
+      {SPARKS.map((it, i) => (
+        <mesh key={i} position={[Math.cos(it.a) * it.r, it.y, Math.sin(it.a) * it.r * 0.5]}>
+          <sphereGeometry args={[it.s, 10, 10]} />
+          <meshStandardMaterial color="#ffe6b0" emissive="#f4c574" emissiveIntensity={1.5} roughness={0.4} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 function SceneContents() {
   const { size } = useThree()
   const narrow = size.width / size.height < 0.85
@@ -484,13 +610,15 @@ function SceneContents() {
       <Lighthouse x={lightX} />
       <Sailboat x={boatX} />
       {/* foam collars + wake so the hulls sit IN the water */}
-      <Foam position={[boatX + 0.05, -0.88, -1.1]} size={2.3} stretch={1.3} opacity={0.85} />
+      <BoatFoam x={boatX} />
+      <BoatSparks x={boatX} />
       <Foam position={[lightX, -0.86, -10]} size={3.2} opacity={0.8} />
       <Foam position={[lightX, -0.855, -9.2]} size={3.2} stretch={1.5} rotation={0.2} opacity={0.22} />
       {/* distant coastline rocks to break the horizon line */}
       
       
       
+      <DragController />
       <CameraRig narrow={narrow} />
     </>
   )
