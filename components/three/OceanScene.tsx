@@ -7,7 +7,20 @@ import * as THREE from 'three'
 import { Water } from 'three/examples/jsm/objects/Water.js'
 
 /* ——— سحب المركب بالإيد/الماوس ——— */
-const DRAG = { x: 0, y: 0, vx: 0, vy: 0, speed: 0, active: false }
+const DRAG = { px: 0, py: 0, vx: 0, vy: 0, speed: 0, active: false, touch: false }
+const DRAG_RATIO = 0.5
+const BOAT_Z = -1.2
+/* الحركة مربوطة بعرض الشاشة: نص شاشة سحب = ربع شاشة حركة على الأقل */
+function dragWorld(camera: THREE.PerspectiveCamera, size: { width: number; height: number }, baseX: number) {
+  const dist = Math.max(0.5, camera.position.z - BOAT_Z)
+  const visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist
+  const visW = visH * (size.width / Math.max(1, size.height))
+  const worldPerPx = visW / Math.max(1, size.width)
+  const limit = visW * 0.34
+  const dx = Math.max(-limit - baseX, Math.min(limit - baseX, DRAG.px * DRAG_RATIO * worldPerPx))
+  const dy = Math.max(-0.9, Math.min(1.1, DRAG.py * DRAG_RATIO * 0.45 * worldPerPx))
+  return { dx, dy }
+}
 
 function DragController() {
   const { gl } = useThree()
@@ -22,6 +35,7 @@ function DragController() {
     const onDown = (e: PointerEvent) => {
       id = e.pointerId
       DRAG.active = true
+      DRAG.touch = e.pointerType === 'touch'
       lx = e.clientX
       ly = e.clientY
       lt = performance.now()
@@ -36,9 +50,8 @@ function DragController() {
       lx = e.clientX
       ly = e.clientY
       lt = now
-      const k = 0.0105
-      DRAG.x += dx * k
-      DRAG.y -= dy * k * 0.55
+      DRAG.px += dx
+      DRAG.py -= dy
       DRAG.vx = dx / dt
       DRAG.vy = dy / dt
       DRAG.speed = Math.min(1, Math.abs(dx) / 26 + Math.abs(dy) / 40)
@@ -257,17 +270,18 @@ function Sailboat({ x = -4.5 }: { x?: number }) {
     const t = state.clock.elapsedTime
     // السحب: المركب بتتحرك مع الإيد، وبترجع لمكانها بنعومة لما الزائر يسيبها
     if (!DRAG.active) {
-      const back = Math.pow(0.0016, Math.min(0.05, delta))
-      DRAG.x *= back
-      DRAG.y *= back
+      const back = Math.pow(0.02, delta / 1.6)
+      DRAG.px *= back
+      DRAG.py *= back
       DRAG.vx *= back
       DRAG.vy *= back
       DRAG.speed *= back
     }
-    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
-    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
-    const tilt = Math.max(-0.26, Math.min(0.26, -DRAG.vx * 0.35))
-    const pitch = Math.max(-0.18, Math.min(0.18, DRAG.vy * 0.22))
+    const { dx, dy } = dragWorld(state.camera as THREE.PerspectiveCamera, state.size, x)
+    const tiltK = DRAG.touch ? 0.5 : 0.35
+    const pitchK = DRAG.touch ? 0.3 : 0.22
+    const tilt = Math.max(-0.34, Math.min(0.34, -DRAG.vx * tiltK))
+    const pitch = Math.max(-0.2, Math.min(0.2, DRAG.vy * pitchK))
     group.current.position.x = x + dx
     group.current.position.y = -0.55 + Math.sin(t * 0.9) * 0.05 + dy * 0.32
     group.current.rotation.z = Math.sin(t * 0.7) * 0.03 + tilt
@@ -546,8 +560,7 @@ function BoatFoam({ x }: { x: number }) {
   useFrame((state) => {
     if (!g.current) return
     const t = state.clock.elapsedTime
-    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
-    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
+    const { dx, dy } = dragWorld(state.camera as THREE.PerspectiveCamera, state.size, x)
     g.current.position.x = x + dx * 0.94
     g.current.position.y = -0.88 + dy * 0.18 + Math.sin(t * 1.1) * 0.012
     const s = 1 + Math.min(1, DRAG.speed) * 0.3
@@ -575,8 +588,7 @@ function BoatSparks({ x }: { x: number }) {
   useFrame((state) => {
     if (!g.current) return
     const t = state.clock.elapsedTime
-    const dx = Math.max(-6.5, Math.min(6.5, DRAG.x))
-    const dy = Math.max(-2.2, Math.min(2.2, DRAG.y))
+    const { dx, dy } = dragWorld(state.camera as THREE.PerspectiveCamera, state.size, x)
     g.current.position.x = x + dx
     g.current.position.y = dy * 0.4
     g.current.rotation.y = t * 0.22
