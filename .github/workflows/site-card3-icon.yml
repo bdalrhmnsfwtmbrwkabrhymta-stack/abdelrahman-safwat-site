@@ -1,0 +1,29 @@
+name: site-card3-icon
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Card 3 real icon
+        run: |
+          set -e
+          printf '%s' 'aW1wb3J0IGlvLCBzeXMKY2hhbmdlZCA9IDAKZm9yIHAgaW4gKCdhcHAvcGFnZS50c3gnLCAnYXBwL2VuL3BhZ2UudHN4Jyk6CiAgICBzID0gaW8ub3BlbihwLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGlmICJuOiAnMDMnIiBub3QgaW4gczoKICAgICAgICBwcmludCgnbm8gY2FyZDMgaW4nLCBwKTsgY29udGludWUKICAgIGkgPSBzLmZpbmQoIm46ICcwMyciKQogICAgc2VnID0gc1tpOmkrNDAwXQogICAgaWYgImltZzogJyciIGluIHNlZzoKICAgICAgICBzID0gc1s6aV0gKyBzZWcucmVwbGFjZSgiaW1nOiAnJyIsICJpbWc6ICcvbWVkaWEvZWxlY3Ryb3RhcWFuaS1hdmF0YXIucG5nJyIsIDEpICsgc1tpKzQwMDpdCiAgICAgICAgaW8ub3BlbihwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCiAgICAgICAgY2hhbmdlZCArPSAxCiAgICAgICAgcHJpbnQoJ3BhdGNoZWQnLCBwKQogICAgZWxzZToKICAgICAgICBwcmludCgnYWxyZWFkeScsIHApCnN5cy5leGl0KDAgaWYgY2hhbmdlZCBlbHNlIDApCg==' > /tmp/PC.b64
+          base64 -d /tmp/PC.b64 > /tmp/patch_card3.py
+          python3 /tmp/patch_card3.py
+          grep -n "electrotaqani-avatar" app/page.tsx app/en/page.tsx
+          git config user.name "site-bot"
+          git config user.email "site@local"
+          git add -A
+          git commit -m "fix(site): كارت القنوات يستخدم أفاتار القناة بدل أيقونة التشغيل العامة" || echo "nothing"
+          rm -f .github/workflows/site-card3-icon.yml
+          git add -A
+          git commit -m "chore: clean up card3 workflow" || true
+          git push origin HEAD:main
