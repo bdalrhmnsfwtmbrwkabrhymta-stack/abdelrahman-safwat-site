@@ -1,0 +1,21 @@
+name: deploy-now
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-now.yml'
+permissions:
+  actions: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the site deploy
+        run: |
+          set -euo pipefail
+          curl -sS -o /tmp/o -w 'HTTP %{http_code}\n' -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches \
+            -d '{"ref":"main"}'
+          cat /tmp/o || true
