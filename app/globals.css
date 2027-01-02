@@ -1173,3 +1173,16 @@ body {
     height: 78px;
   }
 }
+
+/* توحيد بلاطات لقطات رسالة — الصور مقاساتها مختلفة فكانت بتعمل فراغ */
+.shots {
+  align-items: stretch;
+}
+.shot {
+  aspect-ratio: 4 / 3;
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
