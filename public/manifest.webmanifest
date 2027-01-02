@@ -1,0 +1,19 @@
+{
+  "name": "التقني عبد الرحمن صفوت",
+  "short_name": "عبد الرحمن صفوت",
+  "description": "موقع عبد الرحمن صفوت: مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي.",
+  "start_url": "/abdelrahman-safwat-site/",
+  "scope": "/abdelrahman-safwat-site/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#e4b179",
+  "theme_color": "#1a1512",
+  "icons": [
+    { "src": "/abdelrahman-safwat-site/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/abdelrahman-safwat-site/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/abdelrahman-safwat-site/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/abdelrahman-safwat-site/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

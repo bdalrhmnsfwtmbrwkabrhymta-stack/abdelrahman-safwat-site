@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import PwaInstall from '@/components/PwaInstall'
+
+const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 const alexandria = localFont({
   src: [
@@ -15,7 +18,7 @@ const SITE = 'https://bdalrhmnsfwtmbrwkabrhymta-stack.github.io/abdelrahman-safw
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  themeColor: '#ffffff',
+  themeColor: '#1a1512',
   title: {
     default: 'التقني عبد الرحمن صفوت — موقع عبد الرحمن صفوت | Abdelrahman Safwat',
     template: '%s | التقني عبد الرحمن صفوت',
@@ -31,6 +34,11 @@ export const metadata: Metadata = {
     'تطبيقات أندرويد عربية',
   ],
   alternates: { canonical: '/' },
+  manifest: `${BP}/manifest.webmanifest`,
+  icons: {
+    icon: `${BP}/icons/icon-192.png`,
+    apple: `${BP}/icons/apple-touch-icon.png`,
+  },
   openGraph: {
     type: 'website',
     siteName: 'عبد الرحمن صفوت',
@@ -61,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={alexandria.variable}>
       <body>
+        <PwaInstall />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
