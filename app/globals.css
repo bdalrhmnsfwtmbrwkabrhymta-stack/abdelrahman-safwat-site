@@ -1448,3 +1448,6 @@ main.proj { min-height: 100vh; background: #eaf6fb; }
   .sb-home { padding: 4px 11px; font-size: 12px; }
   .sb-lang { font-size: 11.5px; padding: 2px 8px; }
 }
+
+/* الشريط العلوي بقى فيه زرار رجوع، فشيلنا اللينك المكرر */
+.proj-back { display: none; }
