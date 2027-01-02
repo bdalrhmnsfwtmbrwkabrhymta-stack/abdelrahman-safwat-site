@@ -8,7 +8,7 @@ import { Water } from 'three/examples/jsm/objects/Water.js'
 
 /* ——— سحب المركب بالإيد/الماوس ——— */
 const DRAG = { px: 0, py: 0, vx: 0, vy: 0, speed: 0, active: false, touch: false }
-const DRAG_RATIO = 0.5
+const DRAG_RATIO = 0.7
 const BOAT_Z = -1.2
 /* الحركة مربوطة بعرض الشاشة: نص شاشة سحب = ربع شاشة حركة على الأقل */
 function dragWorld(camera: THREE.PerspectiveCamera, size: { width: number; height: number }, baseX: number) {
