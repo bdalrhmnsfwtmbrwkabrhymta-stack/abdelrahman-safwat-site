@@ -61,7 +61,7 @@ const cards = [
     title: 'Channels',
     text: 'Tech content in Arabic on YouTube and TikTok: simple explainers and hands-on reviews.',
     icon: 'play',
-    img: '',
+    img: '/media/electrotaqani-avatar.png',
     href: '#content',
   },
 ]

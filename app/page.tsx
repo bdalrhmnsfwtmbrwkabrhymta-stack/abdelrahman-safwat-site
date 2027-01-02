@@ -46,7 +46,7 @@ const cards = [
     title: 'القنوات',
     text: 'محتوى تقني بالعربي على يوتيوب وتيك توك: شرح مبسط ومراجعات عملية.',
     icon: 'play',
-    img: '',
+    img: '/media/electrotaqani-avatar.png',
     href: '#content',
   },
 ]
