@@ -1083,3 +1083,24 @@ body {
     height: 88px;
   }
 }
+
+/* كارت القناة الواحدة */
+.channel-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 12px;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+.channel-handle {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.7;
+  direction: ltr;
+}
+.channel-grid {
+  justify-content: center;
+}
