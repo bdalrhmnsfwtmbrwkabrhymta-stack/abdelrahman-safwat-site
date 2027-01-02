@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const CODE = 'https://abdelrahman-safwat.goatcounter.com'
 
@@ -17,23 +17,42 @@ function readCount(path: string) {
     .catch(() => null)
 }
 
+function useCountUp(target: number | null, run: boolean) {
+  const [val, setVal] = useState(0)
+  useEffect(() => {
+    if (target === null || !run) return
+    let reduce = false
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    } catch {
+      reduce = false
+    }
+    if (reduce || target <= 0) {
+      setVal(target)
+      return
+    }
+    let raf = 0
+    const dur = 750
+    const t0 = performance.now()
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur)
+      const e = 1 - Math.pow(1 - p, 3)
+      setVal(Math.round(target * e))
+      if (p < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [target, run])
+  return val
+}
+
 export default function SiteStats() {
   const [c, setC] = useState<Counts>({ visits: null, downloads: null })
   const [show, setShow] = useState(false)
-  const [off, setOff] = useState(false)
+  const [run, setRun] = useState(false)
+  const box = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    let skipped = false
-    try {
-      skipped = localStorage.getItem('skipgc') === 't'
-    } catch {
-      skipped = false
-    }
-    if (skipped) {
-      setOff(true)
-      return
-    }
-
     let alive = true
     const path = window.location.pathname
     const base = (path.match(/^\/[^/]+/) || [''])[0]
@@ -45,12 +64,14 @@ export default function SiteStats() {
         const fallback = v === null || v === 0 ? readCount(main.replace(/\/$/, '')) : Promise.resolve(v)
         Promise.all([
           fallback,
-          Promise.all([readCount('rassala-download'), readCount(base + '/rassala-download'), readCount('/rassala-download')]).then(
-            (arr) => {
-              const vals = arr.filter((x): x is number => x !== null)
-              return vals.length ? Math.max.apply(null, vals) : null
-            }
-          ),
+          Promise.all([
+            readCount('rassala-download'),
+            readCount(base + '/rassala-download'),
+            readCount('/rassala-download'),
+          ]).then((arr) => {
+            const vals = arr.filter((x): x is number => x !== null)
+            return vals.length ? Math.max.apply(null, vals) : null
+          }),
         ]).then(([vv, dd]) => {
           if (!alive) return
           setC({ visits: vv, downloads: dd })
@@ -74,28 +95,56 @@ export default function SiteStats() {
     }
   }, [])
 
-  if (off) return null
+  useEffect(() => {
+    if (!show) return
+    const el = box.current
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') {
+      setRun(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setRun(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.4 }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [show])
+
+  const visits = useCountUp(c.visits, run)
+  const downloads = useCountUp(c.downloads, run)
+
   if (!show) return null
 
   return (
-    <p style={{ marginTop: '10px', fontSize: '12px', opacity: 0.7, display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-      <span>الزوار: {c.visits === null ? '—' : c.visits.toLocaleString('ar-EG')}</span>
-      <span>تحميلات رسالة: {c.downloads === null ? '—' : c.downloads.toLocaleString('ar-EG')}</span>
-      <span>بدون كوكيز</span>
-      <button
-        type="button"
-        onClick={() => {
-          try {
-            localStorage.setItem('skipgc', 't')
-          } catch {
-            /* ignore */
-          }
-          setOff(true)
-        }}
-        style={{ background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', textDecoration: 'underline', cursor: 'pointer', opacity: 0.8 }}
-      >
-        إيقاف العدّ عني
-      </button>
-    </p>
+    <div className="stats-strip" ref={box}>
+      {c.visits !== null && (
+        <span className="stat-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span className="stat-num">{visits.toLocaleString('en-US')}</span>
+          <span className="stat-label">زيارة</span>
+        </span>
+      )}
+      {c.downloads !== null && (
+        <span className="stat-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="M7 11l5 5 5-5" />
+            <path d="M4 21h16" />
+          </svg>
+          <span className="stat-num">{downloads.toLocaleString('en-US')}</span>
+          <span className="stat-label">تحميل لرسالة</span>
+        </span>
+      )}
+      <span className="stats-note">بدون كوكيز</span>
+    </div>
   )
 }
