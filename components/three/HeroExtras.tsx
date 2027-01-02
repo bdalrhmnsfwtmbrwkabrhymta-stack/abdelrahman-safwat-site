@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
-const GLYPHS = '01{}[]<>/\\|=+-*&^%$#@!?;:()_ابتثجحخدذرزسشصضطظعغفقكلمنهوي'
+const GLYPHS = '01'
 
 /**
  * مطر أكواد هادي خلف الاسم، وأيقونتان عائمتان حواليه.
@@ -35,7 +35,7 @@ export default function HeroExtras() {
       canvas.width = Math.floor(w * dpr)
       canvas.height = Math.floor(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const fontSize = w < 640 ? 12 : 15
+      const fontSize = w < 640 ? 13 : 17
       step = Math.round(fontSize * 1.85)
       const cols = Math.max(1, Math.floor(w / step))
       ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
@@ -44,7 +44,7 @@ export default function HeroExtras() {
       drops = Array.from({ length: cols }, () => ({
         y: Math.random() * (h + TRAIL * step),
         speed: 0.18 + Math.random() * 0.42,
-        alpha: 0.30 + Math.random() * 0.28,
+        alpha: 0.38 + Math.random() * 0.30,
         chars: Array.from({ length: TRAIL }, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]),
       }))
     }
@@ -59,7 +59,7 @@ export default function HeroExtras() {
           if (y < -step || y > h + step) continue
           const fade = 1 - i / TRAIL
           ctx.shadowColor = 'rgba(4, 28, 58, 0.45)'
-          ctx.shadowBlur = 7
+          ctx.shadowBlur = 8
           ctx.fillStyle = `rgba(255, 255, 255, ${(d.alpha * fade * fade).toFixed(3)})`
           ctx.fillText(d.chars[i], x, y)
           ctx.shadowBlur = 0
@@ -70,7 +70,7 @@ export default function HeroExtras() {
           if (d.y - TRAIL * step > h) {
             d.y = -Math.random() * step * 6
             d.speed = 0.18 + Math.random() * 0.42
-            d.alpha = 0.30 + Math.random() * 0.28
+            d.alpha = 0.38 + Math.random() * 0.30
           }
         }
       }
