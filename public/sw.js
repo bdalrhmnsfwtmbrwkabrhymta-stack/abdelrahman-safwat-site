@@ -1,6 +1,6 @@
 /* Service worker — الموقع يفتح من غير نت، من غير cache عدواني.
    الصفحة network-first (عشان التحديثات تظهر)، والأصول cache-first. */
-const CACHE = 'as-site-v1'
+const CACHE = 'as-site-v2'
 const CORE = ['/', '/en/']
 
 self.addEventListener('install', (e) => {

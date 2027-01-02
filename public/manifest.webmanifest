@@ -8,8 +8,8 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#e4b179",
-  "theme_color": "#1a1512",
+  "background_color": "#e9af64",
+  "theme_color": "#0a1428",
   "icons": [
     { "src": "/abdelrahman-safwat-site/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/abdelrahman-safwat-site/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
