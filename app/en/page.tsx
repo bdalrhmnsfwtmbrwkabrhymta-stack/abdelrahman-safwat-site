@@ -2,6 +2,8 @@ import Hero3D from '@/components/three/Hero3D'
 import OceanOverlay from '@/components/three/OceanOverlay'
 import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
+import VideoGrid from '@/components/VideoGrid'
+import videosData from '@/data/videos.json'
 import LangFix from './LangFix'
 import type { Metadata } from 'next'
 
@@ -186,6 +188,7 @@ export default function HomeEn() {
               </a>
             ))}
         </div>
+        <VideoGrid videos={videosData} lang="en" />
       </section>
 
       <section id="contact" className="contact">

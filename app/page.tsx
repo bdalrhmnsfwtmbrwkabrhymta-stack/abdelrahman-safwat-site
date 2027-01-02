@@ -2,6 +2,8 @@ import Hero3D from '@/components/three/Hero3D'
 import OceanOverlay from '@/components/three/OceanOverlay'
 import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
+import VideoGrid from '@/components/VideoGrid'
+import videosData from '@/data/videos.json'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const WHATSAPP = 'https://wa.me/201007730570'
@@ -200,6 +202,7 @@ export default function Home() {
               </a>
             ))}
         </div>
+        <VideoGrid videos={videosData} />
       </section>
 
       {/* ---------------- تواصل ---------------- */}
