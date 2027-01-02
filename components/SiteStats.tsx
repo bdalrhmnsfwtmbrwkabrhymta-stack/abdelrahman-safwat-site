@@ -65,16 +65,9 @@ export default function SiteStats() {
   const [c, setC] = useState<Counts>({ visits: null, downloads: null })
   const [show, setShow] = useState(false)
   const [run, setRun] = useState(false)
-  const [design, setDesign] = useState('1')
   const box = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    try {
-      const q = new URLSearchParams(window.location.search).get('stats')
-      if (q === '2' || q === '3') setDesign(q)
-    } catch {
-      /* ignore */
-    }
     let alive = true
     const path = window.location.pathname
     const base = (path.match(/^\/[^/]+/) || [''])[0]
@@ -147,58 +140,22 @@ export default function SiteStats() {
   const d = downloads.toLocaleString('en-US')
 
   return (
-    <div className={'stats-wrap stats-d' + design} ref={box}>
-      {design === '1' && (
-        <div className="stats-strip">
-          {c.visits !== null && (
-            <span className="stat-chip">
-              <span className="stat-ico"><EyeIcon /></span>
-              <span className="stat-num">{v}</span>
-              <span className="stat-label">زيارة</span>
-            </span>
-          )}
-          {c.downloads !== null && (
-            <span className="stat-chip">
-              <span className="stat-ico"><DownIcon /></span>
-              <span className="stat-num">{d}</span>
-              <span className="stat-label">تحميل لرسالة</span>
-            </span>
-          )}
-          <span className="stats-note">بدون كوكيز</span>
-        </div>
-      )}
-
-      {design === '2' && (
-        <p className="stats-line">
-          {c.visits !== null && (
-            <span className="sl-item"><span className="sl-num">{v}</span> زيارة</span>
-          )}
-          {c.visits !== null && c.downloads !== null && <span className="sl-sep" aria-hidden="true">·</span>}
-          {c.downloads !== null && (
-            <span className="sl-item"><span className="sl-num">{d}</span> تحميل لرسالة</span>
-          )}
-          <span className="sl-sep" aria-hidden="true">·</span>
-          <span className="sl-muted">بدون كوكيز</span>
-        </p>
-      )}
-
-      {design === '3' && (
-        <div className="stats-card">
-          {c.visits !== null && (
-            <div className="sc-col">
-              <span className="sc-num">{v}</span>
-              <span className="sc-label">زيارة</span>
-            </div>
-          )}
-          {c.visits !== null && c.downloads !== null && <span className="sc-div" aria-hidden="true" />}
-          {c.downloads !== null && (
-            <div className="sc-col">
-              <span className="sc-num">{d}</span>
-              <span className="sc-label">تحميل لرسالة</span>
-            </div>
-          )}
-        </div>
-      )}
+    <div className="stats-wrap" ref={box}>
+      <div className="stats-card">
+        {c.visits !== null && (
+          <div className="sc-col">
+            <span className="sc-num">{v}</span>
+            <span className="sc-label">زيارة</span>
+          </div>
+        )}
+        {c.visits !== null && c.downloads !== null && <span className="sc-div" aria-hidden="true" />}
+        {c.downloads !== null && (
+          <div className="sc-col">
+            <span className="sc-num">{d}</span>
+            <span className="sc-label">تحميل لرسالة</span>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
