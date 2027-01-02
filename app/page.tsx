@@ -80,6 +80,7 @@ export default function Home() {
   return (
     <main>
       <section id="hero-track" className="hero-track">
+      <h1 className="sr-only" style={{position:'absolute',width:1,height:1,padding:0,margin:-1,overflow:'hidden',clip:'rect(0,0,0,0)',whiteSpace:'nowrap',border:0}}>التقني عبد الرحمن صفوت</h1>
         <div className="hero-sticky">
           <div className="hero-canvas">
             <Hero3D />
