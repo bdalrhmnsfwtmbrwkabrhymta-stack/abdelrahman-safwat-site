@@ -1,5 +1,6 @@
 import Hero3D from '@/components/three/Hero3D'
 import OceanOverlay from '@/components/three/OceanOverlay'
+import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
 import LangFix from './LangFix'
 
@@ -27,6 +28,7 @@ const cards = [
     title: 'Rassala',
     text: 'An Arabic download manager: batch downloads, a tidy library, and instant playback for every format.',
     icon: 'phone',
+    img: '/media/rassala-icon.png',
     href: '#rassala',
   },
   {
@@ -34,6 +36,7 @@ const cards = [
     title: 'Mutaalim',
     text: 'A study app for Arab students: summaries, practice tests, and file libraries.',
     icon: 'book',
+    img: '/media/mutaalim-icon.png',
     href: '#content',
   },
   {
@@ -41,6 +44,7 @@ const cards = [
     title: 'Channels',
     text: 'Tech content in Arabic on YouTube and TikTok: simple explainers and hands-on reviews.',
     icon: 'play',
+    img: '',
     href: '#content',
   },
 ]
@@ -56,6 +60,7 @@ export default function HomeEn() {
             <Hero3D />
           </div>
           <OceanOverlay en />
+          <HeroExtras />
         </div>
       </section>
 
@@ -76,7 +81,12 @@ export default function HomeEn() {
             <article key={c.n} className="u-card">
               <span className="u-num">{c.n}</span>
               <div className="u-icon">
-                <CardModel kind={c.icon} />
+                {c.img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="u-icon-img" src={BP + c.img} alt="" loading="lazy" />
+                ) : (
+                  <CardModel kind={c.icon} />
+                )}
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
