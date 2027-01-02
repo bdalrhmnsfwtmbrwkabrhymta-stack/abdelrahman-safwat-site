@@ -1,5 +1,6 @@
 import Hero3D from '@/components/three/Hero3D'
 import OceanOverlay from '@/components/three/OceanOverlay'
+import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
@@ -26,6 +27,7 @@ const cards = [
     title: 'رسالة',
     text: 'مدير تحميل عربي: تحميل متعدد، ومكتبة منظمة، وتشغيل مباشر لكل الصيغ.',
     icon: 'phone',
+    img: '/media/rassala-icon.png',
     href: '#rassala',
   },
   {
@@ -33,6 +35,7 @@ const cards = [
     title: 'متعلم',
     text: 'تطبيق دراسي للطالب العربي: ملخصات، امتحانات تجريبية، وقارئ ملفات.',
     icon: 'book',
+    img: '/media/mutaalim-icon.png',
     href: '#content',
   },
   {
@@ -40,6 +43,7 @@ const cards = [
     title: 'القنوات',
     text: 'محتوى تقني بالعربي على يوتيوب وتيك توك: شرح مبسط ومراجعات عملية.',
     icon: 'play',
+    img: '',
     href: '#content',
   },
 ]
@@ -80,6 +84,7 @@ export default function Home() {
             <Hero3D />
           </div>
           <OceanOverlay />
+          <HeroExtras />
         </div>
       </section>
 
@@ -101,7 +106,12 @@ export default function Home() {
             <article key={c.n} className="u-card">
               <span className="u-num">{c.n}</span>
               <div className="u-icon">
-                <CardModel kind={c.icon} />
+                {c.img ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="u-icon-img" src={BP + c.img} alt="" loading="lazy" />
+                ) : (
+                  <CardModel kind={c.icon} />
+                )}
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
