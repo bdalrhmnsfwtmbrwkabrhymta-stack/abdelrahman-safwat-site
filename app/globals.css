@@ -1272,3 +1272,40 @@ body {
 @media (prefers-reduced-motion:reduce){
   .stat-chip{transition:none}
 }
+
+/* ——— شريط الإحصاءات: ٣ أشكال (?stats=2 / ?stats=3 للمعاينة) ——— */
+.stats-wrap{margin-top:1rem;display:flex;justify-content:center}
+
+/* شكل ١: بلاطات */
+.stats-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem}
+.stat-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .85rem;border-radius:999px;border:1px solid rgba(10,31,77,.12);background:rgba(255,255,255,.55);color:#0a1f4d;font-size:.86rem;line-height:1;box-shadow:0 1px 2px rgba(10,31,77,.04);backdrop-filter:blur(6px)}
+.stat-ico{display:inline-flex;width:1rem;height:1rem;opacity:.7}
+.stat-ico svg{width:1rem;height:1rem}
+.stat-num{font-weight:700;font-variant-numeric:tabular-nums}
+.stat-label{opacity:.78}
+.stats-note{font-size:.74rem;color:#0a1f4d;opacity:.45}
+
+/* شكل ٢: سطر واحد هادي */
+.stats-line{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.45rem;font-size:.85rem;color:#4a5a75}
+.sl-item{white-space:nowrap}
+.sl-num{font-weight:700;color:#e08a1e;font-variant-numeric:tabular-nums;font-size:1rem}
+.sl-sep{opacity:.35}
+.sl-muted{opacity:.55;font-size:.75rem}
+
+/* شكل ٣: بطاقة واحدة */
+.stats-card{display:flex;align-items:stretch;gap:1.4rem;padding:.75rem 1.6rem;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(10,31,77,.08);box-shadow:0 6px 18px rgba(10,31,77,.06);backdrop-filter:blur(8px)}
+.sc-col{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.sc-num{font-size:1.45rem;font-weight:800;color:#0a1f4d;line-height:1.1;font-variant-numeric:tabular-nums}
+.sc-label{font-size:.74rem;color:#5a6a85}
+.sc-div{width:1px;background:rgba(10,31,77,.12)}
+
+@media (max-width:520px){
+  .stats-strip{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;justify-items:stretch;padding:0 .5rem;width:100%}
+  .stat-chip{justify-content:center;padding:.55rem .4rem}
+  .stats-note{grid-column:1 / -1;text-align:center}
+  .stats-card{gap:1rem;padding:.7rem 1.1rem}
+  .sc-num{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .stat-chip,.stats-card{transition:none}
+}

@@ -46,13 +46,35 @@ function useCountUp(target: number | null, run: boolean) {
   return val
 }
 
+const EyeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+)
+
+const DownIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3v12" />
+    <path d="M7 11l5 5 5-5" />
+    <path d="M4 21h16" />
+  </svg>
+)
+
 export default function SiteStats() {
   const [c, setC] = useState<Counts>({ visits: null, downloads: null })
   const [show, setShow] = useState(false)
   const [run, setRun] = useState(false)
+  const [design, setDesign] = useState('1')
   const box = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('stats')
+      if (q === '2' || q === '3') setDesign(q)
+    } catch {
+      /* ignore */
+    }
     let alive = true
     const path = window.location.pathname
     const base = (path.match(/^\/[^/]+/) || [''])[0]
@@ -110,7 +132,7 @@ export default function SiteStats() {
           io.disconnect()
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.35 }
     )
     io.observe(el)
     return () => io.disconnect()
@@ -121,30 +143,62 @@ export default function SiteStats() {
 
   if (!show) return null
 
+  const v = visits.toLocaleString('en-US')
+  const d = downloads.toLocaleString('en-US')
+
   return (
-    <div className="stats-strip" ref={box}>
-      {c.visits !== null && (
-        <span className="stat-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span className="stat-num">{visits.toLocaleString('en-US')}</span>
-          <span className="stat-label">زيارة</span>
-        </span>
+    <div className={'stats-wrap stats-d' + design} ref={box}>
+      {design === '1' && (
+        <div className="stats-strip">
+          {c.visits !== null && (
+            <span className="stat-chip">
+              <span className="stat-ico"><EyeIcon /></span>
+              <span className="stat-num">{v}</span>
+              <span className="stat-label">زيارة</span>
+            </span>
+          )}
+          {c.downloads !== null && (
+            <span className="stat-chip">
+              <span className="stat-ico"><DownIcon /></span>
+              <span className="stat-num">{d}</span>
+              <span className="stat-label">تحميل لرسالة</span>
+            </span>
+          )}
+          <span className="stats-note">بدون كوكيز</span>
+        </div>
       )}
-      {c.downloads !== null && (
-        <span className="stat-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 3v12" />
-            <path d="M7 11l5 5 5-5" />
-            <path d="M4 21h16" />
-          </svg>
-          <span className="stat-num">{downloads.toLocaleString('en-US')}</span>
-          <span className="stat-label">تحميل لرسالة</span>
-        </span>
+
+      {design === '2' && (
+        <p className="stats-line">
+          {c.visits !== null && (
+            <span className="sl-item"><span className="sl-num">{v}</span> زيارة</span>
+          )}
+          {c.visits !== null && c.downloads !== null && <span className="sl-sep" aria-hidden="true">·</span>}
+          {c.downloads !== null && (
+            <span className="sl-item"><span className="sl-num">{d}</span> تحميل لرسالة</span>
+          )}
+          <span className="sl-sep" aria-hidden="true">·</span>
+          <span className="sl-muted">بدون كوكيز</span>
+        </p>
       )}
-      <span className="stats-note">بدون كوكيز</span>
+
+      {design === '3' && (
+        <div className="stats-card">
+          {c.visits !== null && (
+            <div className="sc-col">
+              <span className="sc-num">{v}</span>
+              <span className="sc-label">زيارة</span>
+            </div>
+          )}
+          {c.visits !== null && c.downloads !== null && <span className="sc-div" aria-hidden="true" />}
+          {c.downloads !== null && (
+            <div className="sc-col">
+              <span className="sc-num">{d}</span>
+              <span className="sc-label">تحميل لرسالة</span>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }
