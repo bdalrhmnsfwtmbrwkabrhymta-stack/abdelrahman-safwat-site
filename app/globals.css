@@ -1379,3 +1379,8 @@ body {
   .proj-hero { flex-direction: column; padding: 20px; }
   .proj-icon { width: 72px; height: 72px; }
 }
+
+
+/* ---- pages projets : fond clair sur la racine, pas de bande noire ---- */
+html:has(main.proj) { background: #eaf6fb; }
+main.proj { min-height: 100vh; background: #eaf6fb; }
