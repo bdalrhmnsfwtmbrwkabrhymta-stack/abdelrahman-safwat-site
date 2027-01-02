@@ -11,11 +11,36 @@ const alexandria = localFont({
   display: 'swap',
 })
 
+const SITE = 'https://bdalrhmnsfwtmbrwkabrhymta-stack.github.io/abdelrahman-safwat-site'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   themeColor: '#ffffff',
-  title: 'التقني عبد الرحمن صفوت',
+  title: {
+    default: 'التقني عبد الرحمن صفوت — عبد الرحمن صفوت | Abdelrahman Safwat',
+    template: '%s | عبد الرحمن صفوت',
+  },
   description:
-    'مهندس برمجيات. أعمل على تطبيقات أندرويد للسوق العربي، وأنتج محتوى تقني على يوتيوب وتيك توك.',
+    'الموقع الرسمي لعبد الرحمن صفوت (التقني عبد الرحمن صفوت / Abdelrahman Safwat): مهندس برمجيات يبني تطبيقات أندرويد عربية — رسالة ومتعلم — وينتج محتوى تقني بالعربي.',
+  keywords: [
+    'عبد الرحمن صفوت',
+    'التقني عبد الرحمن صفوت',
+    'Abdelrahman Safwat',
+    'رسالة',
+    'متعلم',
+    'تطبيقات أندرويد عربية',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'عبد الرحمن صفوت',
+    title: 'التقني عبد الرحمن صفوت — عبد الرحمن صفوت',
+    description:
+      'مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي.',
+    url: '/',
+    locale: 'ar_EG',
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 
@@ -29,6 +54,7 @@ const personLd = {
   description:
     'مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي على يوتيوب وتيك توك.',
   knowsAbout: ['تطوير تطبيقات أندرويد', 'محتوى تقني عربي', 'تطبيقات دراسية'],
+  sameAs: ['https://www.youtube.com/@ElectroTaqani'],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
