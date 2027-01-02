@@ -1265,3 +1265,12 @@ body {
 @media (prefers-reduced-motion:reduce){
   .stats-card{transition:none}
 }
+
+/* ——— إصلاح اللمس: طبقات النص ما تمنعش السحب عن الكانفس ——— */
+.ocean-overlay > *{pointer-events:none!important}
+.ocean-nav a,.ocean-nav button,.ocean-center a,.ocean-center button,.ocean-cta{pointer-events:auto!important}
+.hero-overlay > *{pointer-events:none!important}
+.hero-actions a,.hero-actions button,.hero-scroll-hint a{pointer-events:auto!important}
+.ocean-overlay,.ocean-nav,.ocean-center{user-select:none;-webkit-user-select:none}
+.hero-canvas{cursor:grab}
+.hero-canvas:active{cursor:grabbing}
