@@ -1104,3 +1104,10 @@ body {
 .channel-grid {
   justify-content: center;
 }
+
+.channel-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+}

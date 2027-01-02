@@ -177,7 +177,7 @@ export default function Home() {
         <div className="panel-head">
           <span className="kicker">محتوى</span>
           <h2>فيديوهات وشرح تقني</h2>
-          <p>قنواتي على يوتيوب وتيك توك — محتوى تقني بالعربي.</p>
+          <p>قناتي على يوتيوب — محتوى تقني بالعربي.</p>
         </div>
         <div className="channel-grid">
           {channels.map((c) => (
