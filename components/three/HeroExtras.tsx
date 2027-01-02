@@ -44,7 +44,7 @@ export default function HeroExtras() {
       drops = Array.from({ length: cols }, () => ({
         y: Math.random() * (h + TRAIL * step),
         speed: 0.18 + Math.random() * 0.42,
-        alpha: 0.07 + Math.random() * 0.13,
+        alpha: 0.22 + Math.random() * 0.26,
         chars: Array.from({ length: TRAIL }, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]),
       }))
     }
@@ -58,7 +58,7 @@ export default function HeroExtras() {
           const y = d.y - i * step
           if (y < -step || y > h + step) continue
           const fade = 1 - i / TRAIL
-          ctx.fillStyle = `rgba(198, 240, 255, ${(d.alpha * fade * fade).toFixed(3)})`
+          ctx.fillStyle = `rgba(9, 44, 82, ${(d.alpha * fade * fade).toFixed(3)})`
           ctx.fillText(d.chars[i], x, y)
         }
         if (!reduce) {
@@ -67,7 +67,7 @@ export default function HeroExtras() {
           if (d.y - TRAIL * step > h) {
             d.y = -Math.random() * step * 6
             d.speed = 0.18 + Math.random() * 0.42
-            d.alpha = 0.07 + Math.random() * 0.13
+            d.alpha = 0.22 + Math.random() * 0.26
           }
         }
       }
