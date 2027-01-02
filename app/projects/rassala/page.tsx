@@ -3,7 +3,6 @@ import SiteBar from '../../../components/SiteBar'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const WHATSAPP = 'https://wa.me/201007730570'
-const RELEASES = 'https://github.com/bdalrhmnsfwtmbrwkabrhymta-stack/zajil-download-manager/releases'
 
 export const metadata: Metadata = {
   title: 'رسالة — مدير تحميل عربي للأندرويد | عبد الرحمن صفوت',
@@ -71,9 +70,6 @@ export default function RassalaPage() {
           <div className="proj-actions">
             <a className="btn-coral" href={BP + '/downloads/rassala.apk'} download>
               نزّل رسالة (APK)
-            </a>
-            <a className="proj-ghost" href={RELEASES} target="_blank" rel="noopener noreferrer">
-              كل الإصدارات على GitHub
             </a>
           </div>
           <p className="proj-note">
