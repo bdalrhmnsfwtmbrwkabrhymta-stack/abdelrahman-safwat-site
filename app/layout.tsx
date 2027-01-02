@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import PwaInstall from '@/components/PwaInstall'
+import Reveal from '@/components/Reveal'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" className={alexandria.variable}>
       <body>
         <PwaInstall />
+        <Reveal />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
