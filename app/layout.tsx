@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   themeColor: '#ffffff',
   title: {
-    default: 'التقني عبد الرحمن صفوت — عبد الرحمن صفوت | Abdelrahman Safwat',
-    template: '%s | عبد الرحمن صفوت',
+    default: 'التقني عبد الرحمن صفوت — موقع عبد الرحمن صفوت | Abdelrahman Safwat',
+    template: '%s | التقني عبد الرحمن صفوت',
   },
   description:
-    'الموقع الرسمي لعبد الرحمن صفوت (التقني عبد الرحمن صفوت / Abdelrahman Safwat): مهندس برمجيات يبني تطبيقات أندرويد عربية — رسالة ومتعلم — وينتج محتوى تقني بالعربي.',
+    'موقع عبد الرحمن صفوت: مهندس برمجيات يبني تطبيقات أندرويد عربية — رسالة ومتعلم — وينتج محتوى تقني بالعربي.',
   keywords: [
     'عبد الرحمن صفوت',
     'التقني عبد الرحمن صفوت',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'عبد الرحمن صفوت',
-    title: 'التقني عبد الرحمن صفوت — عبد الرحمن صفوت',
+    title: 'التقني عبد الرحمن صفوت — موقع عبد الرحمن صفوت',
     description:
       'مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي.',
     url: '/',
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'عبد الرحمن صفوت',
-  alternateName: ['Abdelrahman Safwat', 'عبدالرحمن صفوت عطا'],
+  name: 'التقني عبد الرحمن صفوت',
+  alternateName: ['عبد الرحمن صفوت', 'Abdelrahman Safwat'],
   url: 'https://bdalrhmnsfwtmbrwkabrhymta-stack.github.io/abdelrahman-safwat-site/',
   jobTitle: 'مهندس برمجيات',
   description:
