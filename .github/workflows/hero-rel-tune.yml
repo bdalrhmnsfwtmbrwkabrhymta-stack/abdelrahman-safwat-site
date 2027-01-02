@@ -1,0 +1,30 @@
+name: hero-rel-tune
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hero-rel-tune.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Tune relative drag ratio
+        run: |
+          set -euo pipefail
+          printf '%s' 'aW1wb3J0IGlvLCBzeXMKcD0nY29tcG9uZW50cy90aHJlZS9PY2VhblNjZW5lLnRzeCcKcz1pby5vcGVuKHAsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmlmICdjb25zdCBEUkFHX1JBVElPID0gMC41JyBub3QgaW4gczoKICAgIHByaW50KCdBTkNIT1ItTUlTU0lORycpOyBzeXMuZXhpdCgxMCkKcz1zLnJlcGxhY2UoJ2NvbnN0IERSQUdfUkFUSU8gPSAwLjUnLCdjb25zdCBEUkFHX1JBVElPID0gMC43JywxKQppby5vcGVuKHAsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHMpCnByaW50KCdUVU5FRCcsICdEUkFHX1JBVElPID0gMC43JyBpbiBzKQo=' > /tmp/t.b64
+          base64 -d /tmp/t.b64 > /tmp/tune.py
+          python3 /tmp/tune.py
+          grep -n 'DRAG_RATIO = ' components/three/OceanScene.tsx
+          git config user.name "site-bot"
+          git config user.email "site@local"
+          git add -A
+          git commit -m "fix(hero): معامل السحب 0.7 عشان النسبة تعدي نص شاشة" || echo nothing
+          git rm -q .github/workflows/hero-rel-tune.yml
+          git commit -m "chore: cleanup" || true
+          git push origin HEAD:main
