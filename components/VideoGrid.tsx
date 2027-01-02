@@ -10,13 +10,10 @@ const HEIGHTS = [720, 480, 360]
 function Thumb({ id, title }: { id: string; title: string }) {
   const [q, setQ] = useState(0)
   const src = 'https://i.ytimg.com/vi/' + id + '/' + QUALITIES[q] + '.jpg'
-  const srcSet = QUALITIES.map((name, i) => 'https://i.ytimg.com/vi/' + id + '/' + name + '.jpg ' + WIDTHS[i] + 'w').join(', ')
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      srcSet={srcSet}
-      sizes="(max-width: 700px) 92vw, 300px"
       width={WIDTHS[q]}
       height={HEIGHTS[q]}
       alt={title}
