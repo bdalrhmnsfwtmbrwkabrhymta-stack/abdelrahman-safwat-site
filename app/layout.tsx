@@ -47,8 +47,12 @@ export const metadata: Metadata = {
       'مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي.',
     url: '/',
     locale: 'ar_EG',
+    images: [{ url: `${SITE}/og-image.jpg`, width: 1024, height: 1024, alt: 'التقني عبد الرحمن صفوت — عبد الرحمن صفوت' }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: {
+    card: 'summary_large_image',
+    images: [`${SITE}/og-image.jpg`],
+  },
 }
 
 
