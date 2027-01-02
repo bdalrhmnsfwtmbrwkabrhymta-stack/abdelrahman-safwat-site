@@ -47,7 +47,7 @@ const cards = [
     text: 'An Arabic download manager: batch downloads, a tidy library, and instant playback for every format.',
     icon: 'phone',
     img: '/media/rassala-icon.png',
-    href: '#rassala',
+    href: '/en/projects/rassala/',
   },
   {
     n: '02',
@@ -55,7 +55,7 @@ const cards = [
     text: 'A study app for Arab students: summaries, practice tests, and file libraries.',
     icon: 'book',
     img: '/media/mutaalim-icon.png',
-    href: '#content',
+    href: '/en/projects/mutaalim/',
   },
   {
     n: '03',
@@ -108,7 +108,7 @@ export default function HomeEn() {
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              <a className="u-btn" href={c.href}>
+              <a className="u-btn" href={c.href.startsWith('#') ? c.href : BP + c.href}>
                 Learn more
               </a>
             </article>
@@ -136,7 +136,7 @@ export default function HomeEn() {
           YouTube and TikTok. Everything I make is Arabic, from the first screen to the last{' '}
           <em>error message</em>.
         </p>
-        <a className="more-btn" href="#rassala">
+        <a className="more-btn" href={BP + '/en/projects/rassala/'}>
           More
         </a>
       </section>

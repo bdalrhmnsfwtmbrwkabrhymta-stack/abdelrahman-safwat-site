@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import SiteBar from '../../../components/SiteBar'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const WHATSAPP = 'https://wa.me/201007730570'
@@ -52,7 +53,9 @@ const features = [
 
 export default function RassalaPage() {
   return (
-    <main dir="rtl" className="proj">
+    <>
+      <SiteBar altHref={BP + '/en/projects/rassala/'} />
+      <main dir="rtl" className="proj">
       <a className="proj-back" href={BP + '/'}>
         → رجوع للرئيسية
       </a>
@@ -127,6 +130,7 @@ export default function RassalaPage() {
           كلّمني على واتساب
         </a>
       </footer>
-    </main>
+      </main>
+    </>
   )
 }
