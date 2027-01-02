@@ -150,21 +150,25 @@ export default function HomeEn() {
         <div className="panel-head">
           <span className="kicker">Content</span>
           <h2>Channels</h2>
-          <p>My channels on YouTube and TikTok — tech content in Arabic.</p>
+          <p>My YouTube channel — tech content in Arabic.</p>
         </div>
         <div className="channel-grid">
           {channels.map((c) => (
               <a
                 key={c.name}
-                className="channel-card"
+                className="channel-banner"
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="channel-avatar" src={BP + c.img} alt="" loading="lazy" />
-                <h3>{c.name}</h3>
-                <span className="channel-handle">{c.handle}</span>
+                <div className="channel-info">
+                  <h3>{c.name}</h3>
+                  <span className="channel-handle">{c.handle}</span>
+                  <span className="channel-subs">19K subscribers</span>
+                </div>
+                <span className="channel-cta">View channel</span>
               </a>
             ))}
         </div>
