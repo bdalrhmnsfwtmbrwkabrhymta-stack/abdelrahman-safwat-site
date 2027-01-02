@@ -21,7 +21,7 @@ export default function HeroExtras() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const TRAIL = 12
+    const TRAIL = 16
 
     type Drop = { y: number; speed: number; alpha: number; chars: string[] }
     let drops: Drop[] = []
@@ -44,7 +44,7 @@ export default function HeroExtras() {
       drops = Array.from({ length: cols }, () => ({
         y: Math.random() * (h + TRAIL * step),
         speed: 0.18 + Math.random() * 0.42,
-        alpha: 0.22 + Math.random() * 0.26,
+        alpha: 0.30 + Math.random() * 0.28,
         chars: Array.from({ length: TRAIL }, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]),
       }))
     }
@@ -58,8 +58,11 @@ export default function HeroExtras() {
           const y = d.y - i * step
           if (y < -step || y > h + step) continue
           const fade = 1 - i / TRAIL
-          ctx.fillStyle = `rgba(9, 44, 82, ${(d.alpha * fade * fade).toFixed(3)})`
+          ctx.shadowColor = 'rgba(4, 28, 58, 0.45)'
+          ctx.shadowBlur = 7
+          ctx.fillStyle = `rgba(255, 255, 255, ${(d.alpha * fade * fade).toFixed(3)})`
           ctx.fillText(d.chars[i], x, y)
+          ctx.shadowBlur = 0
         }
         if (!reduce) {
           d.y += d.speed
@@ -67,7 +70,7 @@ export default function HeroExtras() {
           if (d.y - TRAIL * step > h) {
             d.y = -Math.random() * step * 6
             d.speed = 0.18 + Math.random() * 0.42
-            d.alpha = 0.22 + Math.random() * 0.26
+            d.alpha = 0.30 + Math.random() * 0.28
           }
         }
       }
