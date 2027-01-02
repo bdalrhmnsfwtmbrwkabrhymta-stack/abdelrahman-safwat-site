@@ -3,6 +3,20 @@ import OceanOverlay from '@/components/three/OceanOverlay'
 import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
 import LangFix from './LangFix'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Abdelrahman Safwat — Arabic app developer',
+  description:
+    'Abdelrahman Safwat (التقني عبد الرحمن صفوت) — software engineer building Arabic Android apps and Arabic tech content.',
+  alternates: { canonical: '/en/' },
+  openGraph: {
+    title: 'Abdelrahman Safwat — Arabic app developer',
+    description: 'Software engineer building Arabic Android apps and Arabic tech content.',
+    url: '/en/',
+    locale: 'en_US',
+  },
+}
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const WHATSAPP = 'https://wa.me/201007730570'
