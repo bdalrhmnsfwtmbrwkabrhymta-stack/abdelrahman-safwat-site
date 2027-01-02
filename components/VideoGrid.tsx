@@ -3,6 +3,31 @@ import { useState } from 'react'
 
 type Video = { id: string; title: string; published: string }
 
+const QUALITIES = ['maxresdefault', 'sddefault', 'hqdefault']
+const WIDTHS = [1280, 640, 480]
+const HEIGHTS = [720, 480, 360]
+
+function Thumb({ id, title }: { id: string; title: string }) {
+  const [q, setQ] = useState(0)
+  const src = 'https://i.ytimg.com/vi/' + id + '/' + QUALITIES[q] + '.jpg'
+  const srcSet = QUALITIES.map((name, i) => 'https://i.ytimg.com/vi/' + id + '/' + name + '.jpg ' + WIDTHS[i] + 'w').join(', ')
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes="(max-width: 700px) 92vw, 300px"
+      width={WIDTHS[q]}
+      height={HEIGHTS[q]}
+      alt={title}
+      loading="lazy"
+      decoding="async"
+      onError={() => setQ((n) => (n < QUALITIES.length - 1 ? n + 1 : n))}
+      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  )
+}
+
 export default function VideoGrid({ videos, lang }: { videos: Video[]; lang?: 'ar' | 'en' }) {
   const [playing, setPlaying] = useState<string | null>(null)
   if (!videos || videos.length === 0) return null
@@ -10,9 +35,9 @@ export default function VideoGrid({ videos, lang }: { videos: Video[]; lang?: 'a
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
-        gap: '16px',
-        marginTop: '26px',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+        gap: '18px',
+        marginTop: '28px',
       }}
     >
       {videos.map((v) => (
@@ -50,13 +75,7 @@ export default function VideoGrid({ videos, lang }: { videos: Video[]; lang?: 'a
                   background: '#000',
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'}
-                  alt={v.title}
-                  loading="lazy"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
+                <Thumb id={v.id} title={v.title} />
                 <span
                   style={{
                     position: 'absolute',
