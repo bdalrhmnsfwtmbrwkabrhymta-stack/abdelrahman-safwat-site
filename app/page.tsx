@@ -183,15 +183,19 @@ export default function Home() {
           {channels.map((c) => (
               <a
                 key={c.name}
-                className="channel-card"
+                className="channel-banner"
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="channel-avatar" src={BP + c.img} alt="" loading="lazy" />
-                <h3>{c.name}</h3>
-                <span className="channel-handle">{c.handle}</span>
+                <div className="channel-info">
+                  <h3>{c.name}</h3>
+                  <span className="channel-handle">{c.handle}</span>
+                  <span className="channel-subs">١٩ ألف مشترك</span>
+                </div>
+                <span className="channel-cta">شوف القناة</span>
               </a>
             ))}
         </div>
