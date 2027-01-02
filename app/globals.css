@@ -1054,15 +1054,15 @@ body {
 }
 @media (max-width: 760px) {
   .app-float {
-    width: clamp(46px, 13vw, 60px);
+    width: clamp(42px, 11vw, 54px);
   }
   .app-float.a {
-    left: 5%;
-    top: 15%;
+    left: 3%;
+    top: 11%;
   }
   .app-float.b {
-    right: 5%;
-    top: 40%;
+    right: 3%;
+    top: 33%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
