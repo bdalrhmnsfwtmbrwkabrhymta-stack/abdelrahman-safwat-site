@@ -32,7 +32,7 @@ const cards = [
     text: 'مدير تحميل عربي: تحميل متعدد، ومكتبة منظمة، وتشغيل مباشر لكل الصيغ.',
     icon: 'phone',
     img: '/media/rassala-icon.png',
-    href: '#rassala',
+    href: '/projects/rassala/',
   },
   {
     n: '02',
@@ -40,7 +40,7 @@ const cards = [
     text: 'تطبيق دراسي للطالب العربي: ملخصات، امتحانات تجريبية، وقارئ ملفات.',
     icon: 'book',
     img: '/media/mutaalim-icon.png',
-    href: '#content',
+    href: '/projects/mutaalim/',
   },
   {
     n: '03',
@@ -120,7 +120,7 @@ export default function Home() {
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              <a className="u-btn" href={c.href}>
+              <a className="u-btn" href={c.href.startsWith('#') ? c.href : BP + c.href}>
                 اعرف أكتر
               </a>
             </article>
