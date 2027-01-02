@@ -15,11 +15,12 @@ const rassalaShots = [
 ]
 
 const channels = [
-  { name: 'التقني عبد الرحمن صفوت', initial: 'ع' },
-  { name: 'إلكترو تقني', initial: 'إ' },
-  { name: 'ترسينو', initial: 'ت' },
-  { name: 'خزنة الألغاز', initial: 'خ' },
-  { name: 'محراب السكينة', initial: 'م' },
+  {
+    name: 'إلكترون تقني',
+    handle: '@ElectroTaqani',
+    img: '/media/electrotaqani-avatar.png',
+    href: 'https://www.youtube.com/@ElectroTaqani',
+  },
 ]
 
 const cards = [
@@ -153,13 +154,19 @@ export default function HomeEn() {
         </div>
         <div className="channel-grid">
           {channels.map((c) => (
-            <article key={c.name} className="channel-card">
-              <span className="channel-badge" aria-hidden="true">
-                {c.initial}
-              </span>
-              <h3>{c.name}</h3>
-            </article>
-          ))}
+              <a
+                key={c.name}
+                className="channel-card"
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="channel-avatar" src={BP + c.img} alt="" loading="lazy" />
+                <h3>{c.name}</h3>
+                <span className="channel-handle">{c.handle}</span>
+              </a>
+            ))}
         </div>
       </section>
 
