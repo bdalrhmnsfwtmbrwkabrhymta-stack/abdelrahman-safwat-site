@@ -1071,9 +1071,15 @@ body {
   }
 }
 .u-icon-img {
-  width: 72px;
-  height: 72px;
-  border-radius: 20%;
+  width: 112px;
+  height: 112px;
+  border-radius: 24%;
   object-fit: cover;
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 760px) {
+  .u-icon-img {
+    width: 88px;
+    height: 88px;
+  }
 }
