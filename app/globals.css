@@ -1025,7 +1025,7 @@ body {
 }
 .app-float {
   position: absolute;
-  width: clamp(56px, 7vw, 108px);
+  width: clamp(64px, 8vw, 120px);
   height: auto;
   border-radius: 22%;
   opacity: 0.96;
@@ -1033,13 +1033,13 @@ body {
   animation: bob 8s ease-in-out infinite;
 }
 .app-float.a {
-  left: 4%;
-  top: 34%;
+  left: 20%;
+  top: 26%;
   animation-delay: -1.5s;
 }
 .app-float.b {
-  right: 4%;
-  top: 50%;
+  right: 20%;
+  top: 46%;
   animation-delay: -4s;
   animation-duration: 9s;
 }
@@ -1054,15 +1054,15 @@ body {
 }
 @media (max-width: 760px) {
   .app-float {
-    width: clamp(44px, 13vw, 66px);
+    width: clamp(48px, 14vw, 66px);
   }
   .app-float.a {
-    left: 2%;
-    top: 30%;
+    left: 7%;
+    top: 24%;
   }
   .app-float.b {
-    right: 2%;
-    top: 58%;
+    right: 7%;
+    top: 44%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
