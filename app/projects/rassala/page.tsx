@@ -107,7 +107,7 @@ export default function RassalaPage() {
         <ul className="proj-facts">
           <li>
             <strong>9</strong>
-            <span>تحميل لإصدارات GitHub المنشورة (rassala-test-8/37)</span>
+            <span>مرات التحميل</span>
           </li>
           <li>
             <strong>25.2 م.ب</strong>

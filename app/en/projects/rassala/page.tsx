@@ -112,7 +112,7 @@ export default function RassalaEnPage() {
           <ul className="proj-facts">
             <li>
               <strong>9</strong>
-              <span>Downloads across the published GitHub releases (rassala-test-8/37)</span>
+              <span>Downloads</span>
             </li>
             <li>
               <strong>25.2 MB</strong>
