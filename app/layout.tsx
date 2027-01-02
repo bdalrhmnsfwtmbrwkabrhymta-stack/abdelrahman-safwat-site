@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 import './globals.css'
 import PwaInstall from '@/components/PwaInstall'
 import Reveal from '@/components/Reveal'
+import Script from 'next/script'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
@@ -76,6 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <PwaInstall />
         <Reveal />
+        <Script
+          async
+          data-goatcounter="https://abdelrahman-safwat.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}

@@ -3,6 +3,7 @@ import OceanOverlay from '@/components/three/OceanOverlay'
 import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
 import VideoGrid from '@/components/VideoGrid'
+import SiteStats from '@/components/SiteStats'
 import videosData from '@/data/videos.json'
 
 const BP = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
@@ -216,6 +217,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <p>تصميم وتطوير: عبد الرحمن صفوت</p>
+        <SiteStats />
       </footer>
     </main>
   )

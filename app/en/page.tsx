@@ -3,6 +3,7 @@ import OceanOverlay from '@/components/three/OceanOverlay'
 import HeroExtras from '@/components/three/HeroExtras'
 import CardModel from '@/components/three/CardModel'
 import VideoGrid from '@/components/VideoGrid'
+import SiteStats from '@/components/SiteStats'
 import videosData from '@/data/videos.json'
 import LangFix from './LangFix'
 import type { Metadata } from 'next'
@@ -201,6 +202,7 @@ export default function HomeEn() {
 
       <footer className="site-footer">
         <p>Designed and built by Abdelrahman Safwat</p>
+        <SiteStats />
       </footer>
     </main>
   )
