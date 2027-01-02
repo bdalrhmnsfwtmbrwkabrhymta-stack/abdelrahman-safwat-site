@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: '%s | التقني عبد الرحمن صفوت',
   },
   description:
-    'موقع عبد الرحمن صفوت: مهندس برمجيات يبني تطبيقات أندرويد عربية — رسالة ومتعلم — وينتج محتوى تقني بالعربي.',
+    'موقع عبد الرحمن صفوت — التقني عبد الرحمن صفوت: مهندس برمجيات يبني تطبيقات أندرويد عربية وينتج محتوى تقني بالعربي.',
   keywords: [
     'عبد الرحمن صفوت',
     'التقني عبد الرحمن صفوت',
@@ -48,7 +48,7 @@ const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'التقني عبد الرحمن صفوت',
-  alternateName: ['عبد الرحمن صفوت', 'Abdelrahman Safwat'],
+  alternateName: ['عبد الرحمن صفوت', 'تقني عبد الرحمن صفوت', 'موقع عبد الرحمن صفوت', 'إلكترون تقني', 'Electro Taqani', 'Abdelrahman Safwat'],
   url: 'https://bdalrhmnsfwtmbrwkabrhymta-stack.github.io/abdelrahman-safwat-site/',
   jobTitle: 'مهندس برمجيات',
   description:
