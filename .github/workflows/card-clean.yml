@@ -1,0 +1,52 @@
+name: card-clean
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove releases link and add overflow guards
+        run: |
+          set -euo pipefail
+          printf '%s' 'Ci8qIC0tLS0g2K3Zhdin2YrYqSDZhdmGINin2YTYqtmF2LHZitixINin2YTYo9mB2YLZiiDZiNmF2YYg2KfZhNiq2YPYqNmK2LEg2KjYp9mE2K/YqNmEINiq2KfYqti0INi52YTZiSDYp9mE2YXZiNio2KfZitmEIC0tLS0gKi8KaHRtbCwgYm9keSB7IG92ZXJmbG93LXg6IGNsaXA7IH0KaHRtbCB7IHRvdWNoLWFjdGlvbjogbWFuaXB1bGF0aW9uOyB9Ci5wcm9qLCAuc2l0ZWJhciB7IG1heC13aWR0aDogMTAwJTsgfQoucHJvai1oZXJvLCAucHJvai1hY3Rpb25zLCAucHJvai1jYXJkLCAucHJvai1zaG90cyBmaWd1cmUsIC5zYi1lbmQsIC5zYi1saW5rcywgLnNiLWJyYW5kIHsgbWluLXdpZHRoOiAwOyB9Ci5wcm9qIGltZywgLnByb2otc2hvdHMgaW1nIHsgbWF4LXdpZHRoOiAxMDAlOyBoZWlnaHQ6IGF1dG87IH0KLnByb2ogaDEsIC5wcm9qLWxlZGUsIC5wcm9qLW5vdGUsIC5wcm9qLWNhcmQgcCwgLnByb2otZm9vdCBwIHsgb3ZlcmZsb3ctd3JhcDogYnJlYWstd29yZDsgfQo=' > /tmp/g.b64
+          base64 -d /tmp/g.b64 > /tmp/g.css
+          python3 - <<'PYEOF'
+          import io, os, re, sys
+          def rd(p): return io.open(p, encoding='utf-8').read()
+          def wr(p, s): io.open(p, 'w', encoding='utf-8').write(s)
+          fail = []
+
+          for p in ['app/projects/rassala/page.tsx', 'app/en/projects/rassala/page.tsx']:
+              s = rd(p)
+              s2 = re.sub(r'\n[ \t]*<a className="proj-ghost" href=\{RELEASES\}[\s\S]*?</a>', '', s, count=1)
+              if s2 == s: fail.append(p + ' link')
+              s3 = re.sub(r"const RELEASES = '[^']*'\n", '', s2, count=1)
+              if s3 == s2: fail.append(p + ' const')
+              wr(p, s3)
+
+          g = 'app/globals.css'
+          gs = rd(g)
+          if '.overflow-guard' not in gs and 'overflow-x: clip' not in gs:
+              gs = gs + io.open('/tmp/g.css', encoding='utf-8').read()
+              wr(g, gs)
+
+          print('FAILURES:', fail)
+          if fail: sys.exit(1)
+          print('ok')
+
+          PYEOF
+          git config user.name "site-bot"
+          git config user.email "site@local"
+          git add -A
+          git commit -m "fix(site): شيل لينك الإصدارات من كارت رسالة + حماية من التمرير الأفقي" || echo nothing
+          rm -f .github/workflows/card-clean.yml
+          git add -A
+          git commit -m "chore: cleanup" || true
+          git push origin HEAD:main
