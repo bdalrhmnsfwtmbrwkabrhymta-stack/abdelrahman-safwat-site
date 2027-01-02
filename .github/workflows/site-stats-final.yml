@@ -1,0 +1,54 @@
+name: site-stats-final
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the chosen stats card
+        run: |
+          set -euo pipefail
+          printf '%s' 'J3VzZSBjbGllbnQnCmltcG9ydCB7IHVzZUVmZmVjdCwgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0JwoKY29uc3QgQ09ERSA9ICdodHRwczovL2FiZGVscmFobWFuLXNhZndhdC5nb2F0Y291bnRlci5jb20nCgp0eXBlIENvdW50cyA9IHsgdmlzaXRzOiBudW1iZXIgfCBudWxsOyBkb3dubG9hZHM6IG51bWJlciB8IG51bGwgfQoKZnVuY3Rpb24gcmVhZENvdW50KHBhdGg6IHN0cmluZykgewogIHJldHVybiBmZXRjaChDT0RFICsgJy9jb3VudGVyLycgKyBlbmNvZGVVUklDb21wb25lbnQocGF0aCkgKyAnLmpzb24nLCB7IG1vZGU6ICdjb3JzJyB9KQogICAgLnRoZW4oKHIpID0+IHIuanNvbigpLmNhdGNoKCgpID0+IG51bGwpKQogICAgLnRoZW4oKGopID0+IHsKICAgICAgaWYgKCFqKSByZXR1cm4gbnVsbAogICAgICBjb25zdCByYXcgPSBqLmNvdW50ICE9PSB1bmRlZmluZWQgPyBqLmNvdW50IDogagogICAgICBjb25zdCBuID0gdHlwZW9mIHJhdyA9PT0gJ3N0cmluZycgPyBwYXJzZUludChyYXcucmVwbGFjZSgv' > /tmp/SS.b64
+          printf '%s' 'W14wLTldL2csICcnKSwgMTApIDogTnVtYmVyKHJhdykKICAgICAgcmV0dXJuIE51bWJlci5pc0Zpbml0ZShuKSA/IG4gOiBudWxsCiAgICB9KQogICAgLmNhdGNoKCgpID0+IG51bGwpCn0KCmZ1bmN0aW9uIHVzZUNvdW50VXAodGFyZ2V0OiBudW1iZXIgfCBudWxsLCBydW46IGJvb2xlYW4pIHsKICBjb25zdCBbdmFsLCBzZXRWYWxdID0gdXNlU3RhdGUoMCkKICB1c2VFZmZlY3QoKCkgPT4gewogICAgaWYgKHRhcmdldCA9PT0gbnVsbCB8fCAhcnVuKSByZXR1cm4KICAgIGxldCByZWR1Y2UgPSBmYWxzZQogICAgdHJ5IHsKICAgICAgcmVkdWNlID0gd2luZG93Lm1hdGNoTWVkaWEoJyhwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpJykubWF0Y2hlcwogICAgfSBjYXRjaCB7CiAgICAgIHJlZHVjZSA9IGZhbHNlCiAgICB9CiAgICBpZiAocmVkdWNlIHx8IHRhcmdldCA8PSAwKSB7CiAgICAgIHNldFZhbCh0YXJnZXQpCiAgICAgIHJldHVybgogICAgfQogICAgbGV0IHJhZiA9IDAKICAgIGNvbnN0IGR1ciA9IDc1MAog' >> /tmp/SS.b64
+          printf '%s' 'ICAgY29uc3QgdDAgPSBwZXJmb3JtYW5jZS5ub3coKQogICAgY29uc3Qgc3RlcCA9ICh0OiBudW1iZXIpID0+IHsKICAgICAgY29uc3QgcCA9IE1hdGgubWluKDEsICh0IC0gdDApIC8gZHVyKQogICAgICBjb25zdCBlID0gMSAtIE1hdGgucG93KDEgLSBwLCAzKQogICAgICBzZXRWYWwoTWF0aC5yb3VuZCh0YXJnZXQgKiBlKSkKICAgICAgaWYgKHAgPCAxKSByYWYgPSByZXF1ZXN0QW5pbWF0aW9uRnJhbWUoc3RlcCkKICAgIH0KICAgIHJhZiA9IHJlcXVlc3RBbmltYXRpb25GcmFtZShzdGVwKQogICAgcmV0dXJuICgpID0+IGNhbmNlbEFuaW1hdGlvbkZyYW1lKHJhZikKICB9LCBbdGFyZ2V0LCBydW5dKQogIHJldHVybiB2YWwKfQoKY29uc3QgRXllSWNvbiA9ICgpID0+ICgKICA8c3ZnIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZVdpZHRoPSIxLjgiIHN0cm9rZUxpbmVjYXA9InJvdW5kIiBzdHJva2VMaW5lam9pbj0icm91bmQiIGFyaWEtaGlkZGVuPSJ0cnVl' >> /tmp/SS.b64
+          printf '%s' 'Ij4KICAgIDxwYXRoIGQ9Ik0yIDEyczMuNi03IDEwLTcgMTAgNyAxMCA3LTMuNiA3LTEwIDdTMiAxMiAyIDEyeiIgLz4KICAgIDxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiIC8+CiAgPC9zdmc+CikKCmNvbnN0IERvd25JY29uID0gKCkgPT4gKAogIDxzdmcgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlV2lkdGg9IjEuOCIgc3Ryb2tlTGluZWNhcD0icm91bmQiIHN0cm9rZUxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiPgogICAgPHBhdGggZD0iTTEyIDN2MTIiIC8+CiAgICA8cGF0aCBkPSJNNyAxMWw1IDUgNS01IiAvPgogICAgPHBhdGggZD0iTTQgMjFoMTYiIC8+CiAgPC9zdmc+CikKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFNpdGVTdGF0cygpIHsKICBjb25zdCBbYywgc2V0Q10gPSB1c2VTdGF0ZTxDb3VudHM+KHsgdmlzaXRzOiBudWxsLCBkb3dubG9hZHM6IG51bGwgfSkKICBjb25zdCBbc2hvdywgc2V0U2hvd10gPSB1c2VTdGF0' >> /tmp/SS.b64
+          printf '%s' 'ZShmYWxzZSkKICBjb25zdCBbcnVuLCBzZXRSdW5dID0gdXNlU3RhdGUoZmFsc2UpCiAgY29uc3QgYm94ID0gdXNlUmVmPEhUTUxEaXZFbGVtZW50IHwgbnVsbD4obnVsbCkKCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIGxldCBhbGl2ZSA9IHRydWUKICAgIGNvbnN0IHBhdGggPSB3aW5kb3cubG9jYXRpb24ucGF0aG5hbWUKICAgIGNvbnN0IGJhc2UgPSAocGF0aC5tYXRjaCgvXlwvW14vXSsvKSB8fCBbJyddKVswXQoKICAgIGNvbnN0IHN0YXJ0ID0gKCkgPT4gewogICAgICBjb25zdCBtYWluID0gcGF0aC5lbmRzV2l0aCgnLycpID8gcGF0aCA6IHBhdGggKyAnLycKICAgICAgcmVhZENvdW50KG1haW4pLnRoZW4oKHYpID0+IHsKICAgICAgICBpZiAoIWFsaXZlKSByZXR1cm4KICAgICAgICBjb25zdCBmYWxsYmFjayA9IHYgPT09IG51bGwgfHwgdiA9PT0gMCA/IHJlYWRDb3VudChtYWluLnJlcGxhY2UoL1wvJC8sICcnKSkgOiBQcm9taXNlLnJlc29sdmUodikKICAgICAgICBQcm9taXNlLmFsbChbCiAgICAgICAgICBmYWxs' >> /tmp/SS.b64
+          printf '%s' 'YmFjaywKICAgICAgICAgIFByb21pc2UuYWxsKFsKICAgICAgICAgICAgcmVhZENvdW50KCdyYXNzYWxhLWRvd25sb2FkJyksCiAgICAgICAgICAgIHJlYWRDb3VudChiYXNlICsgJy9yYXNzYWxhLWRvd25sb2FkJyksCiAgICAgICAgICAgIHJlYWRDb3VudCgnL3Jhc3NhbGEtZG93bmxvYWQnKSwKICAgICAgICAgIF0pLnRoZW4oKGFycikgPT4gewogICAgICAgICAgICBjb25zdCB2YWxzID0gYXJyLmZpbHRlcigoeCk6IHggaXMgbnVtYmVyID0+IHggIT09IG51bGwpCiAgICAgICAgICAgIHJldHVybiB2YWxzLmxlbmd0aCA/IE1hdGgubWF4LmFwcGx5KG51bGwsIHZhbHMpIDogbnVsbAogICAgICAgICAgfSksCiAgICAgICAgXSkudGhlbigoW3Z2LCBkZF0pID0+IHsKICAgICAgICAgIGlmICghYWxpdmUpIHJldHVybgogICAgICAgICAgc2V0Qyh7IHZpc2l0czogdnYsIGRvd25sb2FkczogZGQgfSkKICAgICAgICAgIHNldFNob3codnYgIT09IG51bGwgfHwgZGQgIT09IG51bGwpCiAgICAgICAgfSkKICAgICAgfSkKICAgIH0K' >> /tmp/SS.b64
+          printf '%s' 'ICAgIGlmIChkb2N1bWVudC5yZWFkeVN0YXRlID09PSAnY29tcGxldGUnKSBzdGFydCgpCiAgICBlbHNlIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJywgc3RhcnQsIHsgb25jZTogdHJ1ZSB9KQoKICAgIGNvbnN0IG9uQ2xpY2sgPSAoZTogTW91c2VFdmVudCkgPT4gewogICAgICBjb25zdCBlbCA9IChlLnRhcmdldCBhcyBIVE1MRWxlbWVudCB8IG51bGwpPy5jbG9zZXN0Py4oJ2FbaHJlZio9InJhc3NhbGEuYXBrIl0nKSBhcyBIVE1MQW5jaG9yRWxlbWVudCB8IG51bGwKICAgICAgaWYgKCFlbCkgcmV0dXJuCiAgICAgIGNvbnN0IGdjID0gKHdpbmRvdyBhcyB1bmtub3duIGFzIHsgZ29hdGNvdW50ZXI/OiB7IGNvdW50PzogKHY6IHsgcGF0aDogc3RyaW5nOyBldmVudDogYm9vbGVhbiB9KSA9PiB2b2lkIH0gfSkuZ29hdGNvdW50ZXIKICAgICAgaWYgKGdjICYmIHR5cGVvZiBnYy5jb3VudCA9PT0gJ2Z1bmN0aW9uJykgZ2MuY291bnQoeyBwYXRoOiBiYXNlICsgJy9yYXNzYWxhLWRvd25sb2FkJywgZXZlbnQ6IHRy' >> /tmp/SS.b64
+          printf '%s' 'dWUgfSkKICAgIH0KICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgb25DbGljaywgdHJ1ZSkKICAgIHJldHVybiAoKSA9PiB7CiAgICAgIGFsaXZlID0gZmFsc2UKICAgICAgZG9jdW1lbnQucmVtb3ZlRXZlbnRMaXN0ZW5lcignY2xpY2snLCBvbkNsaWNrLCB0cnVlKQogICAgfQogIH0sIFtdKQoKICB1c2VFZmZlY3QoKCkgPT4gewogICAgaWYgKCFzaG93KSByZXR1cm4KICAgIGNvbnN0IGVsID0gYm94LmN1cnJlbnQKICAgIGlmICghZWwpIHJldHVybgogICAgaWYgKHR5cGVvZiBJbnRlcnNlY3Rpb25PYnNlcnZlciA9PT0gJ3VuZGVmaW5lZCcpIHsKICAgICAgc2V0UnVuKHRydWUpCiAgICAgIHJldHVybgogICAgfQogICAgY29uc3QgaW8gPSBuZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoCiAgICAgIChlbnRyaWVzKSA9PiB7CiAgICAgICAgaWYgKGVudHJpZXMuc29tZSgoZSkgPT4gZS5pc0ludGVyc2VjdGluZykpIHsKICAgICAgICAgIHNldFJ1bih0cnVlKQogICAgICAgICAgaW8uZGlzY29ubmVjdCgp' >> /tmp/SS.b64
+          printf '%s' 'CiAgICAgICAgfQogICAgICB9LAogICAgICB7IHRocmVzaG9sZDogMC4zNSB9CiAgICApCiAgICBpby5vYnNlcnZlKGVsKQogICAgcmV0dXJuICgpID0+IGlvLmRpc2Nvbm5lY3QoKQogIH0sIFtzaG93XSkKCiAgY29uc3QgdmlzaXRzID0gdXNlQ291bnRVcChjLnZpc2l0cywgcnVuKQogIGNvbnN0IGRvd25sb2FkcyA9IHVzZUNvdW50VXAoYy5kb3dubG9hZHMsIHJ1bikKCiAgaWYgKCFzaG93KSByZXR1cm4gbnVsbAoKICBjb25zdCB2ID0gdmlzaXRzLnRvTG9jYWxlU3RyaW5nKCdlbi1VUycpCiAgY29uc3QgZCA9IGRvd25sb2Fkcy50b0xvY2FsZVN0cmluZygnZW4tVVMnKQoKICByZXR1cm4gKAogICAgPGRpdiBjbGFzc05hbWU9InN0YXRzLXdyYXAiIHJlZj17Ym94fT4KICAgICAgPGRpdiBjbGFzc05hbWU9InN0YXRzLWNhcmQiPgogICAgICAgIHtjLnZpc2l0cyAhPT0gbnVsbCAmJiAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic2MtY29sIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJzYy1udW0iPnt2fTwv' >> /tmp/SS.b64
+          printf '%s' 'c3Bhbj4KICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJzYy1sYWJlbCI+2LLZitin2LHYqTwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICl9CiAgICAgICAge2MudmlzaXRzICE9PSBudWxsICYmIGMuZG93bmxvYWRzICE9PSBudWxsICYmIDxzcGFuIGNsYXNzTmFtZT0ic2MtZGl2IiBhcmlhLWhpZGRlbj0idHJ1ZSIgLz59CiAgICAgICAge2MuZG93bmxvYWRzICE9PSBudWxsICYmICgKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJzYy1jb2wiPgogICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InNjLW51bSI+e2R9PC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9InNjLWxhYmVsIj7Yqtit2YXZitmEINmE2LHYs9in2YTYqTwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICl9CiAgICAgIDwvZGl2PgogICAgPC9kaXY+CiAgKQp9Cg==' >> /tmp/SS.b64
+          printf '%s' 'Ci8qIOKAlOKAlOKAlCDYtNix2YrYtyDYp9mE2KXYrdi12KfYodin2Ko6INio2LfYp9mC2Kkg2YjYp9it2K/YqSDYqNin2YTYo9mE2YjYp9mGICjYp9mE2KfZgdiq2LHYp9i22YopIOKAlOKAlOKAlCAqLwouc3RhdHMtd3JhcHttYXJnaW4tdG9wOjFyZW07ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpjZW50ZXJ9Ci5zdGF0cy1jYXJkewogIGRpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpzdHJldGNoO2dhcDoxLjVyZW07CiAgcGFkZGluZzouOXJlbSAxLjlyZW07CiAgYm9yZGVyLXJhZGl1czoxOHB4OwogIGJhY2tncm91bmQ6bGluZWFyLWdyYWRpZW50KDEzNWRlZywjMGExZjRkIDAlLCMxNDMzNmIgNTUlLCMxYjNmN2QgMTAwJSk7CiAgYm9yZGVyOjFweCBzb2xpZCByZ2JhKDI0NCwxOTcsMTE2LC4zOCk7CiAgYm94LXNoYWRvdzowIDEwcHggMjZweCByZ2JhKDEwLDMxLDc3LC4yOCksIGluc2V0IDAgMXB4IDAgcmdiYSgyNTUsMjU1LDI1NSwuMDgpOwogIHBvc2l0aW9uOnJlbGF0aXZlO292ZXJmbG93OmhpZGRlbjsKfQou' > /tmp/CS.b64
+          printf '%s' 'c3RhdHMtY2FyZDo6YmVmb3JlewogIGNvbnRlbnQ6Jyc7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDsKICBiYWNrZ3JvdW5kOnJhZGlhbC1ncmFkaWVudCgxMzBweCA2MHB4IGF0IDEyJSAwJSwgcmdiYSgyNDQsMTk3LDExNiwuMjIpLCB0cmFuc3BhcmVudCA3MiUpOwogIHBvaW50ZXItZXZlbnRzOm5vbmU7Cn0KLnNjLWNvbHtkaXNwbGF5OmZsZXg7ZmxleC1kaXJlY3Rpb246Y29sdW1uO2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6LjJyZW19Ci5zYy1udW17Zm9udC1zaXplOjEuNXJlbTtmb250LXdlaWdodDo4MDA7bGluZS1oZWlnaHQ6MS4xO2NvbG9yOiNmNGM1NzQ7Zm9udC12YXJpYW50LW51bWVyaWM6dGFidWxhci1udW1zO3RleHQtc2hhZG93OjAgMXB4IDJweCByZ2JhKDAsMCwwLC4yNSl9Ci5zYy1sYWJlbHtmb250LXNpemU6Ljc1cmVtO2NvbG9yOnJnYmEoMjU1LDI1NSwyNTUsLjgpfQouc2MtZGl2e3dpZHRoOjFweDtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgxODBkZWcsdHJhbnNwYXJlbnQscmdiYSgyNDQsMTk3' >> /tmp/CS.b64
+          printf '%s' 'LDExNiwuNiksdHJhbnNwYXJlbnQpfQpAbWVkaWEgKG1heC13aWR0aDo1MjBweCl7CiAgLnN0YXRzLWNhcmR7Z2FwOjEuMXJlbTtwYWRkaW5nOi44cmVtIDEuMTVyZW07Ym9yZGVyLXJhZGl1czoxNnB4fQogIC5zYy1udW17Zm9udC1zaXplOjEuMzJyZW19CiAgLnNjLWxhYmVse2ZvbnQtc2l6ZTouNzJyZW19Cn0KQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOnJlZHVjZSl7CiAgLnN0YXRzLWNhcmR7dHJhbnNpdGlvbjpub25lfQp9Cg==' >> /tmp/CS.b64
+          base64 -d /tmp/SS.b64 > components/SiteStats.tsx
+          base64 -d /tmp/CS.b64 > /tmp/stats.css
+          python3 - <<'PY2'
+          import io
+          p = 'app/globals.css'
+          s = io.open(p, encoding='utf-8').read()
+          marker = '\u0634\u0631\u064a\u0637 \u0627\u0644\u0625\u062d\u0635\u0627\u0621\u0627\u062a'
+          i = s.find(marker)
+          if i > 0:
+              j = s.rfind('/*', 0, i)
+              s = s[:j].rstrip() + '\n'
+          s = s + io.open('/tmp/stats.css', encoding='utf-8').read()
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('globals.css lines', s.count(chr(10)))
+          print('stats-card blocks', s.count('.stats-card{'))
+          PY2
+          git config user.name "site-bot"
+          git config user.email "site@local"
+          git add -A
+          git commit -m "feat(site): بطاقة الإحصاءات بالألوان هي الافتراضي، وشيل سويتش stats" || echo nothing
+          rm -f .github/workflows/site-stats-final.yml
+          git add -A
+          git commit -m "chore: cleanup" || true
+          git push origin HEAD:main
