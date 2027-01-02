@@ -13,7 +13,7 @@ export default function SiteStats() {
     let alive = true
     const read = (path: string) =>
       fetch(CODE + '/counter/' + encodeURIComponent(path) + '.json', { mode: 'cors' })
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => r.json().catch(() => null))
         .then((j) => {
           if (!j) return null
           const raw = j.count !== undefined ? j.count : j
