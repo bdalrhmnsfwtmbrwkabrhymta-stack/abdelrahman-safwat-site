@@ -43,7 +43,15 @@ export default function SiteStats() {
       readCount(main).then((v) => {
         if (!alive) return
         const fallback = v === null || v === 0 ? readCount(main.replace(/\/$/, '')) : Promise.resolve(v)
-        Promise.all([fallback, readCount(base + '/rassala-download')]).then(([vv, dd]) => {
+        Promise.all([
+          fallback,
+          Promise.all([readCount('rassala-download'), readCount(base + '/rassala-download'), readCount('/rassala-download')]).then(
+            (arr) => {
+              const vals = arr.filter((x): x is number => x !== null)
+              return vals.length ? Math.max.apply(null, vals) : null
+            }
+          ),
+        ]).then(([vv, dd]) => {
           if (!alive) return
           setC({ visits: vv, downloads: dd })
           setShow(vv !== null || dd !== null)
